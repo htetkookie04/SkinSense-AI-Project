@@ -1,0 +1,5 @@
+model,params,val_accuracy,val_balanced_acc,val_macro_f1,train_time_s,infer_ms_per_img,size_kb
+M0 dummy (most_frequent),most_frequent,0.34347826086956523,0.2,0.1022653721682848,0.0,0.009,0.6
+M0 dummy (stratified),stratified,0.18695652173913044,0.16663457788178562,0.16321130046232507,0.0,0.011,0.6
+M1 SVM (RBF),"{'C': 10, 'gamma': 'scale'}",0.6739130434782609,0.6352818849058611,0.6347048637636873,0.25,0.313,750.6
+M1 Random Forest,"{'max_depth': None, 'min_samples_leaf': 3}",0.6695652173913044,0.6282023189022444,0.6333026346812136,3.34,1.247,12882.2

@@ -1,0 +1,25 @@
+{
+  "model": "M1 SVM (RBF)",
+  "params": {
+    "C": 10,
+    "gamma": "scale"
+  },
+  "features": "HSV hist (18/8/8) + LAB hist (8/16/16) + HSV/LAB mean,std + LBP uniform (8,1) and (16,2)",
+  "input": {
+    "color": "RGB",
+    "resize": [
+      224,
+      224
+    ],
+    "interpolation": "bilinear"
+  },
+  "classes": [
+    "acne_blemishes",
+    "dark_spots_pigmentation",
+    "dry_flaky",
+    "visible_redness",
+    "no_obvious_concern"
+  ],
+  "seed": 42,
+  "val_macro_f1": 0.6347
+}

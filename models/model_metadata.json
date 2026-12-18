@@ -1,0 +1,32 @@
+{
+  "architecture": "efficientnet_b0",
+  "weights": "torchvision IMAGENET1K_V1, fine-tuned",
+  "classes": [
+    "acne_blemishes",
+    "dark_spots_pigmentation",
+    "dry_flaky",
+    "visible_redness",
+    "no_obvious_concern"
+  ],
+  "input_size": [
+    224,
+    224
+  ],
+  "color": "RGB",
+  "resize": "direct resize to 224x224 (no crop), bilinear",
+  "normalize_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalize_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "threshold": 0.9,
+  "val_macro_f1": 0.8757,
+  "seed": 42,
+  "version": "1.0",
+  "uncertain_margin": 0.1
+}

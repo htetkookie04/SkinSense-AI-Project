@@ -1,0 +1,26 @@
+source,label,n,accuracy
+Hugging Face - Prajantha/skintype2 (dry folde,dark_spots_pigmentation,2,0.5
+Hugging Face - Prajantha/skintype2 (dry folde,dry_flaky,13,0.46153846153846156
+Hugging Face - Prajantha/skintype2 (dry folde,no_obvious_concern,1,0.0
+Hugging Face - Prajantha/skintype2 (dry folde,visible_redness,1,1.0
+"Kaggle Skin Assessment Dataset (jhirshaikh), ",acne_blemishes,33,1.0
+"Kaggle Skin Assessment Dataset (jhirshaikh), ",dark_spots_pigmentation,31,0.9032258064516129
+"Kaggle Skin Assessment Dataset (jhirshaikh), ",no_obvious_concern,35,0.8857142857142857
+"Kaggle Skin Assessment Dataset (jhirshaikh), ",visible_redness,8,0.875
+RF: Dark Spots v1 (test-itme1/dark-spots-fr6g,dark_spots_pigmentation,3,1.0
+RF: deneme-lpg5a/dryness_segmentation-aph3f v,dry_flaky,11,0.7272727272727273
+RF: deneme-lpg5a/dryness_segmentation-aph3f v,visible_redness,1,1.0
+RF: dental-caries-mlx7r/face-skin-problems v1,acne_blemishes,5,1.0
+RF: dental-caries-mlx7r/face-skin-problems v1,dry_flaky,2,1.0
+RF: dental-caries-mlx7r/face-skin-problems v1,visible_redness,3,0.0
+RF: dry_oily_normal skin v4 (mositureprojesi/,acne_blemishes,1,0.0
+RF: dry_oily_normal skin v4 (mositureprojesi/,no_obvious_concern,4,1.0
+RF: facialanalysis/skinmoisture-redness v1,acne_blemishes,2,1.0
+RF: facialanalysis/skinmoisture-redness v1,dry_flaky,1,1.0
+RF: facialanalysis/skinmoisture-redness v1,visible_redness,10,0.9
+RF: sanjanar-yktgw/dry-pqv8w v1,dry_flaky,2,1.0
+RF: skin-4rjsn/rosacea-2m-ruuor v1,visible_redness,11,0.8181818181818182
+RF: skin-dncny/skin-problem-qm4em v4,dry_flaky,2,1.0
+RF: skinsightproject/facial-skin-classificati,visible_redness,14,0.7142857142857143
+RF: test-itme1/redness-7qf1p v1,visible_redness,31,1.0
+RF: thanhs-workspace-scico/skin-4tchc v2,dry_flaky,3,1.0
