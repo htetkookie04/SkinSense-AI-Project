@@ -3,19 +3,11 @@
 *.pdf
 ~$*
 
-# data (do not publish)
+# data (too big for git, shared by Drive)
 skinsense_data.zip
 SkinSense_Dataset/*
 !SkinSense_Dataset/README.md
 
-# model files (share by Drive link)
-models/*.pt
-models/*.joblib
-
 # python / jupyter
 __pycache__/
 .ipynb_checkpoints/
-
-# images that show dataset photos
-results/m3_test_errors.png
-results/m3_gradcam.png
