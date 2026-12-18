@@ -1,21 +1,45 @@
-# documents
+# Documents
 *.docx
 *.pdf
 ~$*
 
-# data (do not publish)
+# Dataset files
 skinsense_data.zip
 SkinSense_Dataset/*
 !SkinSense_Dataset/README.md
 
-# model files (share by Drive link)
+# Model files
 models/*.pt
 models/*.joblib
 
-# python / jupyter
+# Node.js dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Python
 __pycache__/
 .ipynb_checkpoints/
+.venv/
+venv/
+*.pyc
 
-# images that show dataset photos
+# Uploaded files
+server/uploads/
+
+# Images
 results/m3_test_errors.png
 results/m3_gradcam.png
+
+# Operating system
+.DS_Store
+Thumbs.db
