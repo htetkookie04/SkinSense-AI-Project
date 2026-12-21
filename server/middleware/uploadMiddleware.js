@@ -1,11 +1,16 @@
 const multer = require("multer");
 const path = require("path");
 const crypto = require("crypto");
+const fs = require("fs");
+
+// Git does not track the uploads folder, so create it if it is missing
+const UPLOAD_DIR = path.join(__dirname, "../uploads");
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 // Configure where uploaded images will be stored
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    cb(null, path.join(__dirname, "../uploads"));
+    cb(null, UPLOAD_DIR);
   },
 
   // Generate a unique filename

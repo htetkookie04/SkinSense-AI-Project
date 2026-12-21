@@ -8,10 +8,6 @@ skinsense_data.zip
 SkinSense_Dataset/*
 !SkinSense_Dataset/README.md
 
-# Model files
-models/*.pt
-models/*.joblib
-
 # Node.js dependencies
 node_modules/
 client/node_modules/
@@ -35,10 +31,6 @@ venv/
 
 # Uploaded files
 server/uploads/
-
-# Images
-results/m3_test_errors.png
-results/m3_gradcam.png
 
 # Operating system
 .DS_Store
