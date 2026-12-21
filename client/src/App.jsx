@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, Routes, Route, useLocation } from "react-router-dom";
 
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import ScrollReveal from "./components/ScrollReveal";
 import Home from "./pages/Home.jsx";
 import Analysis from "./pages/Analysis.jsx";
@@ -107,7 +110,6 @@ export default function App() {
 
       {/* Main Application */}
       <main className="page-content">
-        {/* Global Scroll Animation Observer */}
         <ScrollReveal />
 
         <Routes>

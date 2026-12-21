@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
+
+const STORAGE_KEY = "skinSenseQuestionnaire";
 
 const questions = [
   {
@@ -61,14 +63,42 @@ const questions = [
 ];
 
 export default function Questionnaire() {
-  const [answers, setAnswers] = useState({});
-  const [result, setResult] = useState(null);
+  // Restore previously saved questionnaire data
+  const [savedData] = useState(() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  const [answers, setAnswers] = useState(savedData?.answers || {});
+  const [result, setResult] = useState(savedData?.result || null);
+
+  // Automatically save answers and results
+  useEffect(() => {
+    const data = {
+      answers,
+      result,
+    };
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+    // Keep compatibility with the existing Ingredient Checker
+    if (result && !result.tie) {
+      localStorage.setItem("skinSenseProfile", JSON.stringify(result));
+    } else {
+      localStorage.removeItem("skinSenseProfile");
+    }
+  }, [answers, result]);
 
   const selectAnswer = (index, value) => {
     setAnswers((previous) => ({
       ...previous,
       [index]: value,
     }));
+
     setResult(null);
   };
 
@@ -96,25 +126,10 @@ export default function Questionnaire() {
     skinVotes.forEach((vote) => counts[vote]++);
 
     const highest = Math.max(...Object.values(counts));
+
     const winners = Object.keys(counts).filter(
       (type) => counts[type] === highest,
     );
-
-    let skinType = winners[0];
-
-    if (winners.length > 1) {
-      toast.info(
-        "Your answers are tied. Please select your closest skin type.",
-      );
-      setResult({
-        tie: true,
-        options: winners,
-        sensitivity: sensitivityVotes.includes("Sensitive")
-          ? "Sensitive"
-          : "Not Sensitive",
-      });
-      return;
-    }
 
     const sensitiveCount = sensitivityVotes.filter(
       (vote) => vote === "Sensitive",
@@ -122,137 +137,269 @@ export default function Questionnaire() {
 
     const sensitivity = sensitiveCount >= 1 ? "Sensitive" : "Not Sensitive";
 
-    const finalResult = {
-      skinType,
-      sensitivity,
-    };
+    if (winners.length > 1) {
+      toast.info(
+        "Your answers are tied. Please select your closest skin type.",
+      );
 
-    setResult(finalResult);
-    sessionStorage.setItem("skinSenseProfile", JSON.stringify(finalResult));
+      setResult({
+        tie: true,
+        options: winners,
+        sensitivity,
+      });
+
+      return;
+    }
+
+    setResult({
+      skinType: winners[0],
+      sensitivity,
+    });
+
+    toast.success("Your skin profile has been saved!");
   };
 
   const finishTie = (skinType) => {
-    const finalResult = {
+    setResult({
       skinType,
       sensitivity: result.sensitivity,
-    };
+    });
 
-    setResult(finalResult);
-    sessionStorage.setItem("skinSenseProfile", JSON.stringify(finalResult));
+    toast.success("Your skin profile has been saved!");
   };
 
   const resetQuestionnaire = () => {
     setAnswers({});
     setResult(null);
-    sessionStorage.removeItem("skinSenseProfile");
+
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem("skinSenseProfile");
+
+    toast.info("Questionnaire has been reset.");
   };
 
-  return (
-    <main className="container" style={{ maxWidth: 850, paddingTop: 50 }}>
-      <h1>Discover Your Skin Type</h1>
+  const answeredCount = Object.keys(answers).length;
 
-      <p className="muted">
-        Answer these six questions to receive an educational estimate of your
-        skin type and sensitivity.
-      </p>
+  const progress = (answeredCount / questions.length) * 100;
+
+  return (
+    <main className="questionnaire-page">
+      {/* PAGE HEADER */}
+      <header className="questionnaire-header questionnaire-reveal">
+        <span className="questionnaire-eyebrow">
+          <span />
+          YOUR PERSONAL SKINCARE GUIDE
+        </span>
+
+        <h1>
+          Discover Your Skin,
+          <span> Naturally.</span>
+        </h1>
+
+        <p>
+          Get to know your skin better. Answer six simple questions to discover
+          your estimated skin type and sensitivity.
+        </p>
+      </header>
 
       {!result && (
-        <>
-          <div className="panel">
-            <p>
-              <strong>{Object.keys(answers).length} of 6 answered</strong>
-            </p>
+        <section className="questionnaire-content questionnaire-reveal">
+          {/* PROGRESS */}
+          <div className="questionnaire-progress-section">
+            <div className="questionnaire-progress-label">
+              <strong>Your Progress</strong>
+              <span>
+                {answeredCount} of {questions.length} answered
+              </span>
+            </div>
 
+            <div
+              className="questionnaire-progress-track"
+              role="progressbar"
+              aria-valuenow={answeredCount}
+              aria-valuemin={0}
+              aria-valuemax={questions.length}
+              aria-label="Questionnaire progress"
+            >
+              <div
+                className="questionnaire-progress-fill"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+          </div>
+
+          {/* QUESTIONS */}
+          <div className="questionnaire-list">
             {questions.map((item, index) => (
-              <section key={index} style={{ marginBottom: 28 }}>
-                <h3>
-                  {index + 1}. {item.question}
-                </h3>
+              <section
+                key={index}
+                className="questionnaire-question questionnaire-reveal"
+                style={{
+                  "--question-index": index,
+                }}
+              >
+                <div className="questionnaire-question-heading">
+                  <span className="questionnaire-number">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
 
-                {item.options.map(([label, value]) => (
-                  <label
-                    key={label}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 10,
-                      padding: 12,
-                      marginBottom: 8,
-                      border: "1px solid #ddd",
-                      borderRadius: 8,
-                      cursor: "pointer",
-                    }}
-                  >
-                    <input
-                      type="radio"
-                      name={`question-${index}`}
-                      checked={answers[index] === value}
-                      onChange={() => selectAnswer(index, value)}
-                    />
-                    {label}
-                  </label>
-                ))}
+                  <div>
+                    <span className="questionnaire-step">
+                      QUESTION {index + 1} OF {questions.length}
+                    </span>
+
+                    <h2>{item.question}</h2>
+                  </div>
+                </div>
+
+                <div className="questionnaire-options">
+                  {item.options.map(([label, value]) => {
+                    const selected = answers[index] === value;
+
+                    return (
+                      <label
+                        key={label}
+                        className={`questionnaire-option ${
+                          selected ? "selected" : ""
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name={`question-${index}`}
+                          value={value}
+                          checked={selected}
+                          onChange={() => selectAnswer(index, value)}
+                        />
+
+                        <span className="questionnaire-radio" />
+
+                        <span className="questionnaire-option-text">
+                          {label}
+                        </span>
+
+                        {selected && (
+                          <span className="questionnaire-option-check">✓</span>
+                        )}
+                      </label>
+                    );
+                  })}
+                </div>
               </section>
             ))}
-
-            <button className="button" type="button" onClick={calculateResult}>
-              Calculate My Skin Profile
-            </button>
           </div>
-        </>
+
+          {/* ACTIONS */}
+          <div className="questionnaire-actions">
+            <button
+              className="questionnaire-submit"
+              type="button"
+              onClick={calculateResult}
+            >
+              Discover My Skin Profile
+              <span>→</span>
+            </button>
+
+            {answeredCount > 0 && (
+              <button
+                className="questionnaire-reset"
+                type="button"
+                onClick={resetQuestionnaire}
+              >
+                Clear Answers
+              </button>
+            )}
+          </div>
+
+          <p className="questionnaire-note">
+            Your answers are saved in this browser so you can continue later.
+          </p>
+        </section>
       )}
 
+      {/* RESULTS */}
       {result && (
-        <section className="panel" style={{ marginTop: 25 }}>
-          <h2>Your Skin Profile</h2>
+        <section className="questionnaire-result questionnaire-reveal">
+          <div className="questionnaire-result-heading">
+            <span className="questionnaire-result-icon">✿</span>
+
+            <span className="questionnaire-eyebrow">
+              YOUR PERSONAL SKIN PROFILE
+            </span>
+
+            <h2>Your Skin Profile</h2>
+
+            <p>Here is what your answers suggest about your skin.</p>
+          </div>
 
           {result.tie ? (
-            <>
-              <p>Your skin type answers are tied. Choose the closest match:</p>
+            <div className="questionnaire-tie-section">
+              <h3>Let's find your closest skin type.</h3>
 
-              {result.options.map((type) => (
-                <button
-                  key={type}
-                  className="button"
-                  style={{ margin: 5 }}
-                  onClick={() => finishTie(type)}
-                >
-                  {type}
-                </button>
-              ))}
-            </>
+              <p>
+                Your answers are equally matched between these skin types.
+                Choose the one that best describes your skin.
+              </p>
+
+              <div className="questionnaire-tie-options">
+                {result.options.map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    className="questionnaire-tie-button"
+                    onClick={() => finishTie(type)}
+                  >
+                    {type}
+                    <span>→</span>
+                  </button>
+                ))}
+              </div>
+            </div>
           ) : (
             <>
-              <h3>Skin Type: {result.skinType}</h3>
-              <h3>Skin Sensitivity: {result.sensitivity}</h3>
+              <div className="questionnaire-profile-grid">
+                <div className="questionnaire-profile-card">
+                  <span className="questionnaire-profile-icon">✧</span>
+                  <span>YOUR SKIN TYPE</span>
+                  <h3>{result.skinType}</h3>
+                </div>
+
+                <div className="questionnaire-profile-card">
+                  <span className="questionnaire-profile-icon">❀</span>
+                  <span>SKIN SENSITIVITY</span>
+                  <h3>{result.sensitivity}</h3>
+                </div>
+              </div>
 
               {result.sensitivity === "Sensitive" && (
-                <p style={{ color: "#b45309" }}>
-                  Your skin may be sensitive. Introduce new skincare products
-                  carefully and perform a patch test before use.
+                <p className="questionnaire-sensitive-note">
+                  Your answers suggest that your skin may be sensitive.
+                  Introduce new skincare products carefully and perform a patch
+                  test before use.
                 </p>
               )}
 
-              <p className="muted">
+              <p className="questionnaire-result-disclaimer">
                 This questionnaire provides an educational estimate. It is not a
                 medical assessment.
               </p>
 
-              <Link className="button" to="/ingredient-checker">
-                Check Ingredients
+              <Link
+                className="questionnaire-ingredient-link"
+                to="/ingredient-checker"
+              >
+                Check Skincare Ingredients
+                <span>→</span>
               </Link>
             </>
           )}
 
-          <div style={{ marginTop: 20 }}>
-            <button
-              className="button"
-              type="button"
-              onClick={resetQuestionnaire}
-            >
-              Retake Questionnaire
-            </button>
-          </div>
+          <button
+            className="questionnaire-retake"
+            type="button"
+            onClick={resetQuestionnaire}
+          >
+            Retake Questionnaire
+          </button>
         </section>
       )}
     </main>

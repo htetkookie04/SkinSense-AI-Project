@@ -1,34 +1,69 @@
+/* ================================
+   SKINSENSE NAVBAR
+================================ */
+
 .navbar {
-  height: 72px;
+  height: 76px;
   position: sticky;
   top: 0;
+  z-index: 1000;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 max(6vw, 24px);
-  background: #fff;
-  border-bottom: 1px solid #e7eeea;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #aed9c5;
+  backdrop-filter: blur(12px);
 }
+
 .brand {
-  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.65rem;
   font-weight: 800;
-  color: #176b55;
+  color: #405333;
   text-decoration: none;
+}
+
+.brand img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  border-radius: 0 !important;
+  background: transparent;
+  display: block;
 }
 .navbar nav {
   display: flex;
+  align-items: center;
   gap: 24px;
 }
+
 .navbar nav a {
-  color: #40534c;
+  color: #8cbf61;
   text-decoration: none;
   font-weight: 600;
+  transition: color 0.3s ease;
 }
+
+.navbar nav a:hover,
+.navbar nav a.active {
+  color: #405333;
+  text-decoration: none;
+  text-decoration-color: #9abf17;
+  text-underline-offset: 6px;
+}
+
+/* ================================
+   SKINSENSE FOOTER
+================================ */
+
 .footer {
   text-align: center;
   padding: 28px;
-  color: #718078;
+  color: #71816d;
   font-size: 0.9rem;
-  border-top: 1px solid #e7eeea;
+  border-top: 1px solid #aed9c5;
   margin-top: 64px;
 }

@@ -6,21 +6,21 @@ export default function ScrollReveal() {
 
   useEffect(() => {
     const elements = document.querySelectorAll(
-      ".reveal, .reveal-left, .reveal-right",
+      ".reveal, .reveal-left, .reveal-right, .questionnaire-reveal",
     );
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
+            entry.target.classList.add("revealed", "visible");
             observer.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.05,
+        rootMargin: "0px 0px -20px 0px",
       },
     );
 
