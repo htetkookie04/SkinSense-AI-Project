@@ -2,7 +2,7 @@
 from io import BytesIO
 
 from fastapi import FastAPI, UploadFile, File, HTTPException, Form
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from predict import predict_image
 from predict_m1 import predict_m1
@@ -66,12 +66,12 @@ async def predict(
         image = Image.open(BytesIO(image_bytes))
         image.load()
 
-        # 5. Face validation
-        if not contains_face(image):
-            raise HTTPException(
-                status_code=400,
-                detail="No face detected. Please upload a clear face image."
-            )
+        # Phone photos are often stored sideways with an EXIF rotation tag
+        image = ImageOps.exif_transpose(image)
+
+        # 5. Face check (advisory only: the detector misses close-up skin
+        #    photos, which the models were trained on)
+        face_detected = contains_face(image)
 
         # 6. Select prediction model
         if model == "m1":
@@ -86,8 +86,9 @@ async def predict(
         # 7. Return result
         return {
             "success": True,
-            "message": "Face image analyzed successfully",
+            "message": "Image analyzed successfully",
             "selected_model": model,
+            "face_detected": face_detected,
             "prediction": result
         }
 

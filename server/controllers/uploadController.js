@@ -62,6 +62,7 @@ const uploadImage = async (req, res) => {
         originalName: req.file.originalname,
         imageUrl,
         selectedModel,
+        faceDetected: aiResponse.data.face_detected,
         prediction,
         recommendations,
       },

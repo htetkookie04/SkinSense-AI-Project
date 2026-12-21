@@ -168,7 +168,11 @@ export default function Analysis() {
       setAnalysisResult(result);
       setVisibleCount(3);
 
-      toast.success("Image analyzed successfully!");
+      if (result.faceDetected === false) {
+        toast.warning("Image analyzed, but no face was detected.");
+      } else {
+        toast.success("Image analyzed successfully!");
+      }
     } catch (error) {
       console.error("Analysis error:", error);
       console.error("Backend response:", error.response?.data);
@@ -415,6 +419,14 @@ export default function Analysis() {
             <p className="muted">
               Confidence percentage is not available for M1 because its SVM
               decision scores are not calibrated probabilities.
+            </p>
+          )}
+
+          {/* NO FACE WARNING */}
+          {analysisResult.faceDetected === false && (
+            <p role="alert" style={{ color: "#d97706" }}>
+              No face was detected in this image. If it is not a clear photo of
+              facial skin, please ignore this result.
             </p>
           )}
 
