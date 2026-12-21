@@ -4,52 +4,33 @@ const express = require("express");
 const cors = require("cors");
 const path = require("path");
 
-const connectDB = require("./config/db");
 const analysisRoutes = require("./routes/analysisRoutes");
+const ingredientRoutes = require("./routes/ingredientRoutes");
 
 const app = express();
 
-// ===============================
 // 1. Middleware
-// ===============================
-
-// Enable CORS for React frontend
 app.use(
   cors({
     origin: process.env.CLIENT_ORIGIN || "http://localhost:5173",
   }),
 );
 
-// Parse incoming JSON data
 app.use(express.json());
 
-// ===============================
-// 2. Static Files
-// ===============================
-
-// Make uploaded images accessible through URLs
-
+// 2. Static uploaded images
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-// ===============================
-// 3. API Routes
-// ===============================
-
-// Analysis routes (upload, save, and retrieve)
+// 3. API routes
 app.use("/api/analysis", analysisRoutes);
+app.use("/api/ingredients", ingredientRoutes);
 
-// ===============================
-// 4. Home Route
-// ===============================
-
+// 4. Home route
 app.get("/", (req, res) => {
   res.send("Welcome to SkinSense API!");
 });
 
-// ===============================
-// 5. Health Check
-// ===============================
-
+// 5. Health check
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
@@ -57,24 +38,9 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// ===============================
-// 6. Start Server
-// ===============================
-
+// 6. Start server
 const PORT = process.env.PORT || 5000;
 
-const startServer = async () => {
-  try {
-    // Connect to MongoDB before starting the server
-    await connectDB();
-
-    app.listen(PORT, () => {
-      console.log(`SkinSense server running on port ${PORT}`);
-    });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
-};
-
-startServer();
+app.listen(PORT, () => {
+  console.log(`SkinSense server running on port ${PORT}`);
+});

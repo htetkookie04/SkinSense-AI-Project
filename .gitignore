@@ -43,3 +43,9 @@ results/m3_gradcam.png
 # Operating system
 .DS_Store
 Thumbs.db
+
+# AI service backup
+ai-service-backup/
+
+# Uploaded test images
+server/skin-test.jpg

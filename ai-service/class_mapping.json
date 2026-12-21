@@ -1,4 +1,10 @@
 {
-  "status": "pending_model_team_confirmation",
-  "classes": []
+  "status": "confirmed_from_training_metadata",
+  "classes": [
+    "acne_blemishes",
+    "dark_spots_pigmentation",
+    "dry_flaky",
+    "visible_redness",
+    "no_obvious_concern"
+  ]
 }

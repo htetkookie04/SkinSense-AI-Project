@@ -1,0 +1,214 @@
+{
+  "version": "1.0",
+  "description": "SkinSense educational skincare ingredient knowledge base.",
+  "ingredients": [
+    {
+      "id": "glycerin",
+      "name": "Glycerin",
+      "aliases": ["Glycerol"],
+      "what_it_does": "Humectant that attracts and helps retain water in the skin.",
+      "good_for": ["Dry", "Normal", "Oily", "Combination"],
+      "caution_for": [],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "hyaluronic_acid",
+      "name": "Hyaluronic Acid",
+      "aliases": ["Sodium Hyaluronate", "HA"],
+      "what_it_does": "Humectant that helps the skin retain moisture.",
+      "good_for": ["Dry", "Normal", "Oily", "Combination"],
+      "caution_for": [],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "ceramides",
+      "name": "Ceramides",
+      "aliases": ["Ceramide NP", "Ceramide AP", "Ceramide EOP"],
+      "what_it_does": "Skin-identical lipids that help support the skin barrier and reduce moisture loss.",
+      "good_for": ["Dry", "Normal", "Sensitive", "Combination"],
+      "caution_for": [],
+      "source": ["https://dermnetnz.org/topics/emollients-and-moisturisers"]
+    },
+    {
+      "id": "niacinamide",
+      "name": "Niacinamide",
+      "aliases": ["Nicotinamide", "Vitamin B3"],
+      "what_it_does": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+      "good_for": ["Oily", "Combination", "Dry", "Normal"],
+      "caution_for": ["Some people may experience irritation."],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "salicylic_acid",
+      "name": "Salicylic Acid",
+      "aliases": ["BHA", "Beta Hydroxy Acid"],
+      "what_it_does": "Exfoliating ingredient that helps unclog pores and remove dead skin cells.",
+      "good_for": ["Oily", "Combination"],
+      "caution_for": [
+        "May cause dryness or irritation, especially on sensitive skin."
+      ],
+      "source": [
+        "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+      ]
+    },
+    {
+      "id": "benzoyl_peroxide",
+      "name": "Benzoyl Peroxide",
+      "aliases": ["BPO"],
+      "what_it_does": "Acne-treatment ingredient that helps reduce acne-causing bacteria and inflammation.",
+      "good_for": ["Oily", "Combination"],
+      "caution_for": ["May cause dryness, peeling or irritation."],
+      "source": [
+        "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+      ]
+    },
+    {
+      "id": "azelaic_acid",
+      "name": "Azelaic Acid",
+      "aliases": ["Azelaic"],
+      "what_it_does": "An ingredient used to improve acne and uneven skin tone.",
+      "good_for": ["Oily", "Combination", "Normal"],
+      "caution_for": ["May cause temporary stinging or irritation."],
+      "source": [
+        "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+      ]
+    },
+    {
+      "id": "retinol",
+      "name": "Retinol",
+      "aliases": ["Vitamin A", "Retinoid"],
+      "what_it_does": "A retinoid used to support skin renewal and improve acne and signs of skin ageing.",
+      "good_for": ["Oily", "Combination", "Normal"],
+      "caution_for": [
+        "May cause dryness, peeling and irritation. Avoid during pregnancy unless a healthcare professional advises otherwise."
+      ],
+      "source": ["https://dermnetnz.org/topics/topical-retinoid"]
+    },
+    {
+      "id": "ascorbic_acid",
+      "name": "Ascorbic Acid",
+      "aliases": ["Vitamin C", "L-Ascorbic Acid"],
+      "what_it_does": "An antioxidant used to help protect skin from oxidative stress and improve uneven pigmentation.",
+      "good_for": ["Normal", "Combination", "Oily"],
+      "caution_for": ["Some formulations may cause stinging or irritation."],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "glycolic_acid",
+      "name": "Glycolic Acid",
+      "aliases": ["AHA", "Alpha Hydroxy Acid"],
+      "what_it_does": "An exfoliating acid that helps remove dead skin cells and improve skin texture.",
+      "good_for": ["Oily", "Combination", "Normal"],
+      "caution_for": [
+        "May cause irritation and increase sensitivity to sunlight."
+      ],
+      "source": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief"
+      ]
+    },
+    {
+      "id": "lactic_acid",
+      "name": "Lactic Acid",
+      "aliases": ["AHA", "Milk Acid"],
+      "what_it_does": "An exfoliating acid that helps improve skin texture and can also provide moisture-related benefits.",
+      "good_for": ["Dry", "Normal", "Combination"],
+      "caution_for": ["May cause irritation, especially on sensitive skin."],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "urea",
+      "name": "Urea",
+      "aliases": ["Carbamide"],
+      "what_it_does": "A moisturizing ingredient that helps soften dry and rough skin.",
+      "good_for": ["Dry", "Normal"],
+      "caution_for": ["May sting on cracked or irritated skin."],
+      "source": ["https://dermnetnz.org/topics/emollients-and-moisturisers"]
+    },
+    {
+      "id": "colloidal_oatmeal",
+      "name": "Colloidal Oatmeal",
+      "aliases": ["Avena Sativa Kernel Flour", "Oatmeal"],
+      "what_it_does": "A skin-protecting and soothing ingredient used to relieve dry and itchy skin.",
+      "good_for": ["Dry", "Sensitive", "Normal"],
+      "caution_for": [
+        "Avoid if you have a known allergy to oats or the product ingredients."
+      ],
+      "source": [
+        "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief"
+      ]
+    },
+    {
+      "id": "petrolatum",
+      "name": "Petrolatum",
+      "aliases": ["Petroleum Jelly"],
+      "what_it_does": "An occlusive ingredient that forms a protective layer and reduces water loss.",
+      "good_for": ["Dry", "Normal"],
+      "caution_for": ["May feel heavy or greasy for some users."],
+      "source": ["https://dermnetnz.org/topics/emollients-and-moisturisers"]
+    },
+    {
+      "id": "dimethicone",
+      "name": "Dimethicone",
+      "aliases": ["Polydimethylsiloxane"],
+      "what_it_does": "A skin-conditioning and protective ingredient that helps reduce moisture loss.",
+      "good_for": ["Dry", "Normal", "Oily", "Combination"],
+      "caution_for": [],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "zinc_oxide",
+      "name": "Zinc Oxide",
+      "aliases": ["ZnO"],
+      "what_it_does": "A skin-protecting ingredient also used as a mineral UV filter in sunscreen products.",
+      "good_for": ["Dry", "Normal", "Oily", "Combination", "Sensitive"],
+      "caution_for": [],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "allantoin",
+      "name": "Allantoin",
+      "aliases": ["Allantoinum"],
+      "what_it_does": "A skin-conditioning ingredient commonly used to soothe and soften skin.",
+      "good_for": ["Dry", "Normal", "Sensitive"],
+      "caution_for": ["Individual sensitivity is possible."],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    },
+    {
+      "id": "panthenol",
+      "name": "Panthenol",
+      "aliases": ["Provitamin B5", "Dexpanthenol"],
+      "what_it_does": "A moisturizing and skin-conditioning ingredient that supports skin comfort.",
+      "good_for": ["Dry", "Normal", "Sensitive", "Combination"],
+      "caution_for": ["Individual sensitivity is possible."],
+      "source": ["https://ec.europa.eu/growth/tools-databases/cosing/"]
+    }
+  ],
+  "watch_list": [
+    {
+      "name": "Fragrance",
+      "aliases": ["Parfum", "Perfume"],
+      "reason": "Can trigger irritation or allergic contact dermatitis in some people."
+    },
+    {
+      "name": "Alcohol Denat.",
+      "aliases": ["Denatured Alcohol", "SD Alcohol"],
+      "reason": "May contribute to dryness or irritation depending on formulation."
+    },
+    {
+      "name": "Essential Oils",
+      "aliases": ["Lavender Oil", "Tea Tree Oil", "Citrus Oils"],
+      "reason": "Some essential oils can cause irritation or allergic reactions."
+    },
+    {
+      "name": "Menthol",
+      "aliases": ["Mentha Piperita"],
+      "reason": "Can cause a cooling sensation, stinging or irritation."
+    },
+    {
+      "name": "Strong Acids",
+      "aliases": ["High Strength AHA", "High Strength BHA"],
+      "reason": "Strong exfoliating formulations may cause irritation, especially on sensitive skin."
+    }
+  ],
+  "general_notice": "This knowledge base provides general educational skincare information. Ingredient suitability depends on the complete formulation and individual skin response."
+}

@@ -1,36 +1,9 @@
-### 1. Upload a skin image
-# This endpoint uploads an image to the server using Multer.
-# The image field name must be "image".
-# Expected result: HTTP 200 - Image uploaded successfully.
-
-POST http://localhost:5000/api/analysis/upload
-Content-Type: multipart/form-data; boundary=SkinSenseBoundary
-
---SkinSenseBoundary
-Content-Disposition: form-data; name="image"; filename="skin-test.jpg"
-Content-Type: image/jpeg
-
-< ./skin-test.jpg
---SkinSenseBoundary--
-
-
-### 2. Save an analysis result
-# This endpoint saves an AI analysis result in MongoDB.
-# Currently, we use sample data because the AI model is not connected yet.
-# Expected result: HTTP 201 - Analysis saved successfully.
-
-POST http://localhost:5000/api/analysis
+### BHA Alias Test
+POST http://localhost:5000/api/ingredients/check
 Content-Type: application/json
 
 {
-  "imageUrl": "https://example.com/skin.jpg",
-  "predictedClass": "Acne",
-  "confidence": 0.95
+  "skinType": "oily",
+  "isSensitive": false,
+  "ingredients": "BHA"
 }
-
-
-### 3. Get all analysis records
-# This endpoint retrieves all saved analysis records from MongoDB.
-# Expected result: HTTP 200 - Returns the analysis records.
-
-GET http://localhost:5000/api/analysis

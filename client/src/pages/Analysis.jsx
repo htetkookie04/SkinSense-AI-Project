@@ -1,34 +1,104 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import API from "../services/api";
 
 export default function Analysis() {
-  // Store the selected image file
   const [file, setFile] = useState(null);
-
-  // Store the temporary image URL for preview
   const [preview, setPreview] = useState("");
-
-  // Store the uploaded image URL returned by backend
   const [imageUrl, setImageUrl] = useState("");
-
-  // Store selected AI model (M3 is selected by default)
-  const [model, setModel] = useState("m3");
-
-  // Track uploading status
+  const [analysisResult, setAnalysisResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [selectedModel, setSelectedModel] = useState("m3");
+  const [visibleCount, setVisibleCount] = useState(3);
 
-  // ==========================================
-  // 1. HANDLE IMAGE SELECTION
-  // ==========================================
+  // Custom dropdown states
+  const [modelDropdownOpen, setModelDropdownOpen] = useState(false);
+  const modelDropdownRef = useRef(null);
 
+  // AI model information
+  const models = {
+    m1: {
+      name: "M1 - SVM (RBF)",
+      description:
+        "Traditional machine learning model using color and texture features.",
+      score: "Validation Macro-F1: 63.47%",
+    },
+    m2: {
+      name: "M2 - EfficientNet + Logistic Regression",
+      description:
+        "Uses EfficientNet feature extraction with Logistic Regression.",
+      score: "Validation performance not yet confirmed.",
+    },
+    m3: {
+      name: "M3 - EfficientNet-B0",
+      description:
+        "Fine-tuned deep learning model with the highest confirmed validation performance.",
+      score: "Validation Macro-F1: 87.57%",
+    },
+  };
+
+  // Dropdown options
+  const modelOptions = [
+    {
+      value: "m1",
+      label: "M1 - SVM (RBF)",
+    },
+    {
+      value: "m2",
+      label: "M2 - EfficientNet + Logistic Regression",
+    },
+    {
+      value: "m3",
+      label: "M3 - EfficientNet-B0",
+      recommended: true,
+    },
+  ];
+
+  const selectedModelOption = modelOptions.find(
+    (option) => option.value === selectedModel,
+  );
+
+  // Close dropdown when clicking outside or pressing Escape
+  useEffect(() => {
+    function handleOutsideClick(event) {
+      if (
+        modelDropdownRef.current &&
+        !modelDropdownRef.current.contains(event.target)
+      ) {
+        setModelDropdownOpen(false);
+      }
+    }
+
+    function handleEscape(event) {
+      if (event.key === "Escape") {
+        setModelDropdownOpen(false);
+      }
+    }
+
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, []);
+
+  // Clean up preview URL when component unmounts
+  useEffect(() => {
+    return () => {
+      if (preview) {
+        URL.revokeObjectURL(preview);
+      }
+    };
+  }, [preview]);
+
+  // 1. Handle image selection
   function handleFile(event) {
     const selected = event.target.files?.[0];
 
-    // Stop if no file is selected
     if (!selected) return;
 
-    // Check whether the selected file is an image
     const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
 
     if (!allowedTypes.includes(selected.type)) {
@@ -37,40 +107,23 @@ export default function Analysis() {
       return;
     }
 
-    // Release previous preview URL
-    if (preview) {
-      URL.revokeObjectURL(preview);
-    }
-
-    // Save selected image
     setFile(selected);
-
-    // Create temporary preview URL
     setPreview(URL.createObjectURL(selected));
-
-    // Clear previous uploaded image URL
     setImageUrl("");
+    setAnalysisResult(null);
+    setVisibleCount(3);
 
-    // Show selection notification
     toast.info("Image selected successfully!");
   }
 
-  // ==========================================
-  // 2. REMOVE SELECTED IMAGE
-  // ==========================================
-
+  // 2. Remove selected image
   function handleRemoveImage() {
-    // Release temporary image URL
-    if (preview) {
-      URL.revokeObjectURL(preview);
-    }
-
-    // Clear image information
     setFile(null);
     setPreview("");
     setImageUrl("");
+    setAnalysisResult(null);
+    setVisibleCount(3);
 
-    // Reset file input
     const fileInput = document.getElementById("skin-image");
 
     if (fileInput) {
@@ -80,12 +133,20 @@ export default function Analysis() {
     toast.info("Image removed successfully!");
   }
 
-  // ==========================================
-  // 3. UPLOAD IMAGE TO BACKEND
-  // ==========================================
+  // 3. Handle model selection
+  function handleModelChange(model) {
+    if (!models[model]) return;
 
+    setSelectedModel(model);
+    setImageUrl("");
+    setAnalysisResult(null);
+    setVisibleCount(3);
+
+    toast.info(`${models[model].name} selected.`);
+  }
+
+  // 4. Upload image and analyze
   async function handleUpload() {
-    // Check whether an image is selected
     if (!file) {
       toast.warning("Please choose an image first.");
       return;
@@ -94,82 +155,169 @@ export default function Analysis() {
     try {
       setLoading(true);
 
-      // Create FormData to send image file
       const formData = new FormData();
 
-      // Field name must match upload.single("image") in Express
       formData.append("image", file);
+      formData.append("model", selectedModel);
 
-      // Send image to Express backend
       const response = await API.post("/analysis/upload", formData);
 
-      // Get uploaded image URL from backend
-      const uploadedImageUrl = response.data.data.imageUrl;
+      const result = response.data.data;
 
-      if (!uploadedImageUrl) {
-        throw new Error("Image URL was not returned by the backend.");
-      }
+      setImageUrl(result.imageUrl);
+      setAnalysisResult(result);
+      setVisibleCount(3);
 
-      setImageUrl(uploadedImageUrl);
-
-      // Show success popup
-      toast.success("Image uploaded successfully!");
+      toast.success("Image analyzed successfully!");
     } catch (error) {
-      // Display error details in browser console
-      console.error("Upload error:", error);
+      console.error("Analysis error:", error);
       console.error("Backend response:", error.response?.data);
 
-      // Show error popup
       toast.error(
         error.response?.data?.message ||
           error.message ||
-          "Image upload failed. Please try again.",
+          "Image analysis failed. Please try again.",
       );
     } finally {
-      // Stop uploading status
       setLoading(false);
     }
   }
 
-  // ==========================================
-  // 4. DISPLAY ANALYSIS PAGE
-  // ==========================================
+  // 5. Format prediction class name
+  function formatCondition(condition) {
+    if (!condition) return "Unknown";
+
+    return condition
+      .replaceAll("_", " ")
+      .replace(/\b\w/g, (letter) => letter.toUpperCase());
+  }
+
+  // 6. Get analysis data
+  const prediction = analysisResult?.prediction;
+  const recommendations = analysisResult?.recommendations || [];
 
   return (
-    <main className="container" style={{ paddingTop: 56, maxWidth: 760 }}>
+    <main
+      className="container"
+      style={{
+        paddingTop: 56,
+        maxWidth: 900,
+      }}
+    >
       <h1>Skin Image Analysis</h1>
 
       <p className="muted">
-        Upload a clear skin image to prepare it for AI analysis.
+        Upload a clear face image to analyze your skin condition and discover
+        suitable skincare ingredients.
       </p>
 
+      {/* IMAGE UPLOAD SECTION */}
       <section className="panel">
-        {/* Model selection */}
-        <label htmlFor="model-select">
+        {/* CUSTOM AI MODEL SELECTION */}
+        <label>
           <strong>Select AI Model</strong>
         </label>
 
-        <select
-          id="model-select"
-          value={model}
-          onChange={(event) => setModel(event.target.value)}
-          disabled={loading}
+        <div className="model-dropdown" ref={modelDropdownRef}>
+          <button
+            type="button"
+            className={`model-dropdown-trigger ${
+              modelDropdownOpen ? "active" : ""
+            }`}
+            onClick={() => setModelDropdownOpen((previous) => !previous)}
+            disabled={loading}
+            aria-expanded={modelDropdownOpen}
+            aria-haspopup="listbox"
+            aria-label="Select AI model"
+          >
+            <span className="model-trigger-content">
+              {selectedModelOption?.label}
+
+              {selectedModelOption?.recommended && (
+                <span className="model-trigger-badge">★ Recommended</span>
+              )}
+            </span>
+
+            <span
+              className={`model-chevron ${modelDropdownOpen ? "rotated" : ""}`}
+            >
+              ▾
+            </span>
+          </button>
+
+          {modelDropdownOpen && (
+            <div
+              className="model-dropdown-menu"
+              role="listbox"
+              aria-label="Available AI models"
+            >
+              {modelOptions.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="option"
+                  aria-selected={selectedModel === option.value}
+                  className={`model-dropdown-option ${
+                    selectedModel === option.value ? "selected" : ""
+                  }`}
+                  onClick={() => {
+                    handleModelChange(option.value);
+                    setModelDropdownOpen(false);
+                  }}
+                >
+                  <span className="model-option-content">
+                    <span>{option.label}</span>
+
+                    {option.recommended && (
+                      <span className="recommended-badge">★ Recommended</span>
+                    )}
+                  </span>
+
+                  {selectedModel === option.value && (
+                    <span className="model-check">✓</span>
+                  )}
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* MODEL INFORMATION */}
+        <div
           style={{
-            display: "block",
-            width: "100%",
-            marginTop: 12,
+            padding: 16,
+            borderRadius: 10,
+            background: selectedModel === "m3" ? "#eaf7ee" : "#f3f4f6",
+            color: "#222",
             marginBottom: 24,
-            padding: 12,
+            border:
+              selectedModel === "m3" ? "1px solid #86c99b" : "1px solid #ddd",
           }}
         >
-          <option value="m1">M1 - SVM</option>
-          <option value="m2">M2 - Logistic Regression</option>
-          <option value="m3">M3 - EfficientNet-B0 (Recommended)</option>
-        </select>
+          <strong>
+            {models[selectedModel].name}
 
-        {/* Image selection */}
+            {selectedModel === "m3" && (
+              <span
+                style={{
+                  marginLeft: 8,
+                  color: "#16803d",
+                  fontSize: 13,
+                }}
+              >
+                ⭐ Recommended
+              </span>
+            )}
+          </strong>
+
+          <p style={{ margin: "8px 0" }}>{models[selectedModel].description}</p>
+
+          <small>{models[selectedModel].score}</small>
+        </div>
+
+        {/* IMAGE SELECTION */}
         <label htmlFor="skin-image">
-          <strong>Choose an image</strong>
+          <strong>Choose a face image</strong>
         </label>
 
         <input
@@ -178,10 +326,13 @@ export default function Analysis() {
           accept="image/jpeg,image/png,image/webp"
           onChange={handleFile}
           disabled={loading}
-          style={{ display: "block", marginTop: 16 }}
+          style={{
+            display: "block",
+            marginTop: 16,
+          }}
         />
 
-        {/* Display selected image preview */}
+        {/* IMAGE PREVIEW */}
         {preview && (
           <div
             style={{
@@ -190,13 +341,12 @@ export default function Analysis() {
               marginTop: 20,
             }}
           >
-            {/* Remove image button */}
             <button
               type="button"
               onClick={handleRemoveImage}
-              title="Remove image"
-              aria-label="Remove selected image"
               disabled={loading}
+              aria-label="Remove selected image"
+              title="Remove image"
               style={{
                 position: "absolute",
                 top: 8,
@@ -208,9 +358,7 @@ export default function Analysis() {
                 background: "#e53935",
                 color: "#fff",
                 fontSize: 23,
-                lineHeight: 1,
-                cursor: loading ? "not-allowed" : "pointer",
-                zIndex: 1,
+                cursor: "pointer",
               }}
             >
               ×
@@ -218,7 +366,7 @@ export default function Analysis() {
 
             <img
               src={preview}
-              alt="Selected skin image"
+              alt="Selected face image"
               style={{
                 display: "block",
                 maxWidth: "100%",
@@ -230,10 +378,10 @@ export default function Analysis() {
           </div>
         )}
 
-        {/* Display selected filename */}
+        {/* SELECTED FILENAME */}
         {file && <p className="muted">Selected: {file.name}</p>}
 
-        {/* Upload button */}
+        {/* ANALYZE BUTTON */}
         <button
           className="button"
           type="button"
@@ -241,40 +389,203 @@ export default function Analysis() {
           disabled={loading || !file}
           style={{ marginTop: 12 }}
         >
-          {loading ? "Uploading..." : "Upload Image"}
+          {loading ? "Analyzing..." : "Analyze Skin"}
         </button>
-
-        {/* Display uploaded image */}
-        {imageUrl && (
-          <section style={{ marginTop: 20 }}>
-            <h3>Uploaded Image</h3>
-
-            <img
-              src={imageUrl}
-              alt="Uploaded skin image"
-              style={{
-                maxWidth: "100%",
-                maxHeight: 360,
-                objectFit: "contain",
-                borderRadius: 12,
-              }}
-            />
-
-            <p>
-              <strong>Image URL:</strong>
-            </p>
-
-            <a href={imageUrl} target="_blank" rel="noreferrer">
-              View uploaded image
-            </a>
-          </section>
-        )}
       </section>
 
-      {/* Medical disclaimer */}
-      <p className="muted" style={{ fontSize: ".9rem", marginTop: 20 }}>
-        Educational purposes only. This tool does not provide a medical
-        diagnosis.
+      {/* AI ANALYSIS RESULT */}
+      {prediction && (
+        <section className="panel" style={{ marginTop: 28 }}>
+          <h2>Analysis Result</h2>
+
+          <p>
+            <strong>Selected model: </strong>
+            {models[analysisResult.selectedModel || selectedModel].name}
+          </p>
+
+          <h3>{formatCondition(prediction.predicted_class)}</h3>
+
+          {/* CONFIDENCE */}
+          {prediction.confidence != null ? (
+            <p>
+              <strong>Model probability: </strong>
+              {(prediction.confidence * 100).toFixed(2)}%
+            </p>
+          ) : (
+            <p className="muted">
+              Confidence percentage is not available for M1 because its SVM
+              decision scores are not calibrated probabilities.
+            </p>
+          )}
+
+          {/* UNCERTAINTY WARNING */}
+          {prediction.is_uncertain === true && (
+            <p style={{ color: "#d97706" }}>
+              The prediction is uncertain. Please try a clearer face image. This
+              result may not be reliable.
+            </p>
+          )}
+
+          {prediction.is_uncertain === false && (
+            <p>
+              The model returned a prediction above its configured uncertainty
+              threshold.
+            </p>
+          )}
+
+          {/* TOP 3 PREDICTIONS */}
+          {prediction.top_3?.length > 0 && (
+            <>
+              <h4>Top 3 Predictions</h4>
+
+              {prediction.top_3.map((item, index) => (
+                <p key={`${item.class_name}-${index}`}>
+                  {index + 1}. {formatCondition(item.class_name)}
+                  {item.confidence != null
+                    ? ` - ${(item.confidence * 100).toFixed(2)}%`
+                    : item.decision_score != null
+                      ? ` - Score: ${item.decision_score.toFixed(3)}`
+                      : ""}
+                </p>
+              ))}
+            </>
+          )}
+
+          {/* ANALYZED IMAGE */}
+          {imageUrl && (
+            <img
+              src={imageUrl}
+              alt="Analyzed face"
+              style={{
+                maxWidth: "100%",
+                maxHeight: 300,
+                objectFit: "contain",
+                borderRadius: 12,
+                marginTop: 12,
+              }}
+            />
+          )}
+        </section>
+      )}
+
+      {/* INGREDIENT RECOMMENDATIONS */}
+      {prediction && (
+        <section style={{ marginTop: 28 }}>
+          <h2>Recommended Skincare Ingredients</h2>
+
+          <p className="muted">
+            Ingredients matched to the predicted skin concern using our
+            ingredient dataset.
+          </p>
+
+          {recommendations.length === 0 ? (
+            <p className="muted">
+              No matching ingredients were found for this condition.
+            </p>
+          ) : (
+            <>
+              {/* INGREDIENT CARDS */}
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+                  gap: 16,
+                }}
+              >
+                {recommendations
+                  .slice(0, visibleCount)
+                  .map((ingredient, index) => (
+                    <article
+                      className="panel"
+                      key={`${ingredient.name}-${index}`}
+                    >
+                      <h3>{ingredient.name}</h3>
+
+                      {ingredient.description && (
+                        <p>{ingredient.description}</p>
+                      )}
+
+                      {ingredient.benefits && (
+                        <>
+                          <strong>Benefits</strong>
+                          <p>{ingredient.benefits}</p>
+                        </>
+                      )}
+
+                      {ingredient.suitableFor?.length > 0 && (
+                        <>
+                          <strong>Suitable for</strong>
+                          <p>{ingredient.suitableFor.join(", ")}</p>
+                        </>
+                      )}
+
+                      {ingredient.whoShouldAvoid?.length > 0 && (
+                        <>
+                          <strong>Use with caution</strong>
+                          <p>{ingredient.whoShouldAvoid.join(", ")}</p>
+                        </>
+                      )}
+
+                      {ingredient.sourceUrl && (
+                        <a
+                          href={ingredient.sourceUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                        >
+                          Learn more
+                        </a>
+                      )}
+                    </article>
+                  ))}
+              </div>
+
+              {/* LOAD MORE BUTTON */}
+              {visibleCount < recommendations.length && (
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    marginTop: 24,
+                  }}
+                >
+                  <button
+                    type="button"
+                    className="button"
+                    onClick={() => setVisibleCount((previous) => previous + 3)}
+                  >
+                    Load More
+                  </button>
+                </div>
+              )}
+
+              {/* INGREDIENT COUNT */}
+              <p
+                className="muted"
+                style={{
+                  textAlign: "center",
+                  marginTop: 12,
+                }}
+              >
+                Showing {Math.min(visibleCount, recommendations.length)} of{" "}
+                {recommendations.length} ingredients
+              </p>
+            </>
+          )}
+        </section>
+      )}
+
+      {/* MEDICAL DISCLAIMER */}
+      <p
+        className="muted"
+        style={{
+          fontSize: ".9rem",
+          marginTop: 28,
+        }}
+      >
+        SkinSense is for educational purposes only and does not provide a
+        medical diagnosis. Ingredient information is based on the available
+        dataset. Always check ingredient suitability and consult a qualified
+        professional when needed.
       </p>
     </main>
   );
