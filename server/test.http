@@ -1,0 +1,9 @@
+### BHA Alias Test
+POST http://localhost:5000/api/ingredients/check
+Content-Type: application/json
+
+{
+  "skinType": "oily",
+  "isSensitive": false,
+  "ingredients": "BHA"
+}

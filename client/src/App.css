@@ -1,0 +1,34 @@
+.navbar {
+  height: 72px;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 max(6vw, 24px);
+  background: #fff;
+  border-bottom: 1px solid #e7eeea;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #176b55;
+  text-decoration: none;
+}
+.navbar nav {
+  display: flex;
+  gap: 24px;
+}
+.navbar nav a {
+  color: #40534c;
+  text-decoration: none;
+  font-weight: 600;
+}
+.footer {
+  text-align: center;
+  padding: 28px;
+  color: #718078;
+  font-size: 0.9rem;
+  border-top: 1px solid #e7eeea;
+  margin-top: 64px;
+}

@@ -1,0 +1,101 @@
+{
+  "version": "1.0",
+  "description": "SkinSense educational ingredient recommendation rules.",
+  "skin_type_rules": {
+    "Dry": {
+      "prioritize": [
+        "glycerin",
+        "hyaluronic_acid",
+        "ceramides",
+        "urea",
+        "petrolatum",
+        "panthenol"
+      ],
+      "caution": ["salicylic_acid", "glycolic_acid", "retinol"],
+      "message": "Prioritize moisturizing and skin-barrier-supporting ingredients. Use exfoliating ingredients cautiously."
+    },
+    "Normal": {
+      "prioritize": [
+        "glycerin",
+        "hyaluronic_acid",
+        "niacinamide",
+        "ceramides",
+        "panthenol"
+      ],
+      "caution": ["retinol", "salicylic_acid", "glycolic_acid"],
+      "message": "Maintain skin hydration and barrier support. Introduce active ingredients cautiously."
+    },
+    "Oily": {
+      "prioritize": [
+        "niacinamide",
+        "salicylic_acid",
+        "glycerin",
+        "hyaluronic_acid",
+        "dimethicone"
+      ],
+      "caution": ["petrolatum", "strong_acids"],
+      "message": "Consider lightweight moisturizing and pore-care ingredients. Avoid assuming that oily skin does not need moisturizer."
+    },
+    "Combination": {
+      "prioritize": [
+        "niacinamide",
+        "glycerin",
+        "hyaluronic_acid",
+        "ceramides",
+        "panthenol"
+      ],
+      "caution": ["salicylic_acid", "glycolic_acid", "retinol"],
+      "message": "Balance hydration and oil-control needs. Different areas of the face may need different care."
+    }
+  },
+  "sensitive_skin_rules": {
+    "enabled": true,
+    "prioritize": [
+      "ceramides",
+      "glycerin",
+      "panthenol",
+      "colloidal_oatmeal",
+      "allantoin"
+    ],
+    "watch_list": [
+      "Fragrance",
+      "Alcohol Denat.",
+      "Essential Oils",
+      "Menthol",
+      "Strong Acids"
+    ],
+    "warnings": [
+      "Introduce new ingredients one at a time.",
+      "Perform a patch test before using a new skincare product.",
+      "Stop use if irritation or an allergic reaction occurs."
+    ],
+    "message": "Sensitive skin may react differently to ingredients. A patch test is recommended before introducing a new product."
+  },
+  "ingredient_combinations": [
+    {
+      "ingredients": ["benzoyl_peroxide", "ascorbic_acid"],
+      "status": "caution",
+      "reason": "Using benzoyl peroxide and vitamin C in the same routine may reduce vitamin C effectiveness and increase irritation for some users.",
+      "recommendation": "Consider using them at different times rather than layering them together."
+    },
+    {
+      "ingredients": ["retinol", "glycolic_acid"],
+      "status": "caution",
+      "reason": "Combining these active ingredients may increase dryness and irritation.",
+      "recommendation": "Avoid introducing both at the same time, especially if the skin is sensitive."
+    },
+    {
+      "ingredients": ["retinol", "salicylic_acid"],
+      "status": "caution",
+      "reason": "Combining exfoliating acids with retinol may increase skin irritation.",
+      "recommendation": "Introduce them separately and seek professional advice if unsure."
+    }
+  ],
+  "general_rules": {
+    "unknown_ingredient": "The ingredient is not available in the SkinSense knowledge base. Its suitability cannot be determined.",
+    "sensitive_patch_test": "Always display a patch-test warning when the user indicates sensitive skin.",
+    "no_medical_diagnosis": "Ingredient recommendations are educational and are not medical diagnoses or treatment advice.",
+    "no_brand_recommendations": true,
+    "no_concentration_recommendations": true
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "description": "SkinSense six-question skin type and sensitivity assessment.",
+  "skin_types": ["Dry", "Normal", "Oily", "Combination"],
+  "sensitivity_options": ["Sensitive", "Not Sensitive"],
+  "questions": [
+    {
+      "id": 1,
+      "question": "How does your skin usually feel after washing your face?",
+      "options": [
+        {
+          "answer": "Tight or uncomfortable",
+          "skin_type": "Dry"
+        },
+        {
+          "answer": "Comfortable and balanced",
+          "skin_type": "Normal"
+        },
+        {
+          "answer": "Oily or greasy",
+          "skin_type": "Oily"
+        },
+        {
+          "answer": "Tight in some areas but oily in others",
+          "skin_type": "Combination"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "How does your skin look during the middle of the day?",
+      "options": [
+        {
+          "answer": "Dry or flaky",
+          "skin_type": "Dry"
+        },
+        {
+          "answer": "Mostly balanced",
+          "skin_type": "Normal"
+        },
+        {
+          "answer": "Shiny across most of my face",
+          "skin_type": "Oily"
+        },
+        {
+          "answer": "Shiny around my forehead, nose or chin, but dry elsewhere",
+          "skin_type": "Combination"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "How visible are your pores?",
+      "options": [
+        {
+          "answer": "Small or barely visible",
+          "skin_type": "Dry"
+        },
+        {
+          "answer": "Moderately visible",
+          "skin_type": "Normal"
+        },
+        {
+          "answer": "Large or visible across most of my face",
+          "skin_type": "Oily"
+        },
+        {
+          "answer": "Visible mainly around my nose and forehead",
+          "skin_type": "Combination"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "How often does your skin feel rough or flaky?",
+      "options": [
+        {
+          "answer": "Frequently",
+          "skin_type": "Dry"
+        },
+        {
+          "answer": "Rarely",
+          "skin_type": "Normal"
+        },
+        {
+          "answer": "Almost never; my skin is usually oily",
+          "skin_type": "Oily"
+        },
+        {
+          "answer": "Only in certain areas",
+          "skin_type": "Combination"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "How does your skin react to new skincare products?",
+      "options": [
+        {
+          "answer": "Often becomes red, itchy or irritated",
+          "sensitivity": "Sensitive"
+        },
+        {
+          "answer": "Usually tolerates new products well",
+          "sensitivity": "Not Sensitive"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "question": "Does your skin frequently experience stinging, burning or redness?",
+      "options": [
+        {
+          "answer": "Yes, frequently",
+          "sensitivity": "Sensitive"
+        },
+        {
+          "answer": "Sometimes",
+          "sensitivity": "Sensitive"
+        },
+        {
+          "answer": "Rarely or never",
+          "sensitivity": "Not Sensitive"
+        }
+      ]
+    }
+  ],
+  "scoring_rules": {
+    "skin_type": {
+      "method": "majority_vote",
+      "question_ids": [1, 2, 3, 4],
+      "minimum_answers": 3,
+      "tie_breaker": "Ask the user to review their answers and select the closest matching skin type."
+    },
+    "sensitivity": {
+      "method": "majority_vote",
+      "question_ids": [5, 6],
+      "minimum_answers": 2,
+      "tie_breaker": "When answers conflict, classify as Sensitive for conservative recommendations."
+    }
+  },
+  "result_rules": {
+    "possible_skin_types": ["Dry", "Normal", "Oily", "Combination"],
+    "possible_sensitivity": ["Sensitive", "Not Sensitive"],
+    "sensitive_warning": "Your skin may be sensitive. Introduce new skincare products carefully and perform a patch test before use.",
+    "disclaimer": "This questionnaire provides an educational estimate of skin type and sensitivity. It is not a medical assessment."
+  }
+}

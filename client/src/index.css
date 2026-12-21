@@ -1,0 +1,1377 @@
+/* =========================================================
+   SKINSENSE — FRESH BOTANICAL AI DESIGN SYSTEM
+========================================================= */
+
+/* 1. DESIGN TOKENS
+--------------------------------------------------------- */
+
+:root {
+  /* =========================================
+     SKINSENSE — OFFICIAL BRAND PALETTE
+  ========================================= */
+
+  /* Main palette */
+  --ivory: #fffefe;
+  --butter: #e8d7c9;
+  --petal: #e7cfc2;
+  --pistachio: #a6bf6b;
+  --fern: #56653e;
+
+  /* Extended palette */
+  --fern-dark: #414d30;
+  --sage: #b7b986;
+  --sage-light: #f0f1e7;
+  --sage-soft: #e8ead8;
+  --mint: #eef1e7;
+  --cream: #fffefe;
+  --blush: #e7cfc2;
+
+  /* Text */
+  --text: #56653e;
+  --text-dark: #414d30;
+  --muted: #858a70;
+  --white: #fffefe;
+
+  /* Borders and shadows */
+  --border: #e8d7c9;
+  --shadow: 0 8px 28px rgba(86, 101, 62, 0.08);
+  --shadow-hover: 0 16px 38px rgba(86, 101, 62, 0.15);
+
+  /* Gradients */
+  --gradient-main: linear-gradient(
+    135deg,
+    #fffefe 0%,
+    #f0f1e7 48%,
+    #b7b986 100%
+  );
+
+  --gradient-hero: linear-gradient(
+    135deg,
+    #fffefe 0%,
+    #f0f1e7 55%,
+    #e8d7c9 100%
+  );
+
+  --gradient-green: linear-gradient(135deg, #56653e 0%, #a6bf6b 100%);
+
+  --gradient-dark: linear-gradient(135deg, #56653e 0%, #414d30 100%);
+
+  --gradient-pink: linear-gradient(135deg, #e8d7c9 0%, #e7cfc2 100%);
+
+  --gradient-card: linear-gradient(145deg, #fffefe 0%, #f0f1e7 100%);
+
+  --gradient-cream: linear-gradient(135deg, #fffefe 0%, #e8d7c9 100%);
+
+  /* Shape and motion */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+
+  --transition: all 0.3s ease;
+}
+.brand img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+/* 2. RESET AND GLOBAL STYLES
+--------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+
+  background: var(--cream);
+  color: var(--text);
+
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+
+  line-height: 1.7;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: var(--fern);
+  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: var(--transition);
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:hover {
+  color: var(--sage);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  border-radius: var(--radius-md);
+}
+
+::selection {
+  background: var(--pistachio);
+  color: var(--fern-dark);
+}
+
+/* 3. TYPOGRAPHY
+--------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  color: var(--fern);
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+h1 {
+  margin-bottom: 16px;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: -1.5px;
+}
+
+h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.55rem, 3vw, 2.1rem);
+  letter-spacing: -0.6px;
+}
+
+h3 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+h4 {
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+}
+
+p {
+  margin-bottom: 12px;
+}
+
+.muted {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #3f5e3a, #789572, #a5be9a);
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 4. LAYOUT AND BACKGROUNDS
+--------------------------------------------------------- */
+
+.container {
+  width: min(1100px, 90%);
+  margin: 0 auto;
+}
+
+section {
+  scroll-margin-top: 90px;
+}
+
+.gradient-hero {
+  background: var(--gradient-hero);
+}
+
+.gradient-main {
+  background: var(--gradient-main);
+}
+
+.gradient-section {
+  background: linear-gradient(180deg, #faf8f2 0%, #eaf1e7 100%);
+}
+
+.gradient-green {
+  background: var(--gradient-green);
+  color: var(--white);
+}
+
+.gradient-dark {
+  background: var(--gradient-dark);
+  color: var(--white);
+}
+
+.gradient-pink {
+  background: var(--gradient-pink);
+}
+
+.gradient-card {
+  background: var(--gradient-card);
+}
+
+.gradient-cream {
+  background: var(--gradient-cream);
+}
+
+/* 5. NAVIGATION
+--------------------------------------------------------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* 6. BUTTONS
+--------------------------------------------------------- */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 13px 23px;
+
+  border: 1px solid var(--fern);
+  border-radius: 14px;
+
+  background: var(--fern);
+  color: var(--white);
+
+  font-weight: 700;
+  text-align: center;
+
+  transition: var(--transition);
+}
+
+.button:hover {
+  transform: translateY(-3px);
+  background: var(--fern-dark);
+  color: var(--white);
+  box-shadow: 0 9px 22px rgba(63, 94, 58, 0.2);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.button-gradient {
+  border: none;
+  background: var(--gradient-green);
+  color: var(--white);
+}
+
+.button-gradient:hover {
+  background: var(--gradient-dark);
+  color: var(--white);
+}
+
+.button-secondary {
+  border-color: var(--sage-soft);
+  background: var(--sage-soft);
+  color: var(--fern);
+}
+
+.button-secondary:hover {
+  border-color: var(--pistachio);
+  background: var(--pistachio);
+  color: var(--fern-dark);
+}
+
+/* 7. CHECK INGREDIENTS BUTTON
+--------------------------------------------------------- */
+
+.check-ingredient-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 15px 24px;
+
+  border: none;
+  border-radius: 14px;
+
+  background: var(--gradient-green);
+  color: var(--white);
+
+  font-size: 15px;
+  font-weight: 700;
+
+  box-shadow: 0 6px 18px rgba(63, 94, 58, 0.15);
+  transition: var(--transition);
+}
+
+.check-ingredient-btn:hover {
+  transform: translateY(-3px);
+  background: var(--gradient-dark);
+  box-shadow: 0 10px 24px rgba(63, 94, 58, 0.22);
+}
+
+.check-ingredient-btn:active {
+  transform: translateY(0);
+}
+
+.check-ingredient-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* 8. PANELS AND GENERAL CARDS
+--------------------------------------------------------- */
+
+.panel {
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--white);
+  box-shadow: var(--shadow);
+
+  transition: var(--transition);
+}
+
+.panel:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+.gradient-hover {
+  transition: var(--transition);
+}
+
+.gradient-hover:hover {
+  transform: translateY(-5px);
+  border-color: var(--pistachio);
+  box-shadow: var(--shadow-hover);
+}
+
+/* 9. INGREDIENT RECOMMENDATION CARDS
+--------------------------------------------------------- */
+
+.ingredient-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+
+.ingredient-card {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  padding: 24px;
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+
+  background: var(--gradient-card);
+  box-shadow: var(--shadow);
+
+  overflow-wrap: anywhere;
+  transition: var(--transition);
+}
+
+.ingredient-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--pistachio);
+  box-shadow: var(--shadow-hover);
+}
+
+.ingredient-card h3 {
+  color: var(--fern);
+}
+
+.ingredient-card p {
+  color: var(--muted);
+}
+
+.ingredient-card a {
+  margin-top: auto;
+  padding-top: 16px;
+  font-weight: 700;
+}
+
+/* 10. FORMS AND INPUTS
+--------------------------------------------------------- */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 13px 15px;
+
+  border: 1px solid #dce4d8;
+  border-radius: var(--radius-sm);
+
+  outline: none;
+  background: var(--white);
+  color: var(--text);
+
+  transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--fern);
+  box-shadow: 0 0 0 4px rgba(63, 94, 58, 0.1);
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: auto;
+  accent-color: var(--fern);
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: var(--fern);
+  font-weight: 650;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+select:disabled,
+input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 11. IMAGE UPLOAD BUTTON
+--------------------------------------------------------- */
+
+input[type="file"] {
+  width: 100%;
+  padding: 14px;
+
+  border: 1.5px dashed #afc4a5;
+  border-radius: 16px;
+
+  background: linear-gradient(135deg, #faf8f2, #e8f0e5);
+
+  color: #52664f;
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+input[type="file"]:hover {
+  border-color: var(--fern);
+
+  background: linear-gradient(135deg, #e8f0e5, #dcece3);
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 14px;
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: var(--gradient-green);
+  color: var(--white);
+
+  font-weight: 700;
+  cursor: pointer;
+
+  transition: var(--transition);
+}
+
+input[type="file"]::file-selector-button:hover {
+  background: var(--gradient-dark);
+}
+
+#skin-image {
+  border-radius: 14px;
+}
+
+/* 12. AI MODEL CUSTOM DROPDOWN
+--------------------------------------------------------- */
+
+.model-dropdown {
+  position: relative;
+  z-index: 20;
+
+  width: 100%;
+  margin: 12px 0 16px;
+}
+
+.model-dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  width: 100%;
+  min-height: 54px;
+  padding: 12px 18px;
+
+  border: 1.5px solid #cbd9c5;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ffffff, #f5f9f2);
+
+  color: #344b35;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+
+  transition: var(--transition);
+}
+
+.model-dropdown-trigger:hover,
+.model-dropdown-trigger.active {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(120, 150, 110, 0.13);
+}
+
+.model-dropdown-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.model-trigger-content,
+.model-option-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.model-chevron {
+  color: var(--fern);
+  font-size: 21px;
+  transition: transform 0.25s ease;
+}
+
+.model-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.model-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+
+  width: 100%;
+  padding: 7px;
+
+  border: 1px solid #dce6d6;
+  border-radius: 14px;
+
+  background: var(--white);
+  box-shadow: 0 14px 35px rgba(45, 70, 42, 0.15);
+
+  animation: modelMenuAppear 0.2s ease;
+}
+
+.model-dropdown-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 52px;
+  padding: 11px 13px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #455544;
+
+  font-size: 14px;
+  text-align: left;
+
+  transition: var(--transition);
+}
+
+.model-dropdown-option:hover {
+  background: #f0f5ec;
+  color: var(--fern);
+}
+
+.model-dropdown-option.selected {
+  background: #eaf3e8;
+  color: #31552e;
+  font-weight: 600;
+}
+
+.recommended-badge,
+.model-trigger-badge {
+  padding: 4px 9px;
+
+  border-radius: 20px;
+
+  background: #e5f2e3;
+  color: #3f7139;
+
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.model-check {
+  color: #3f7139;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* 13. INGREDIENT CHECKER PAGE
+--------------------------------------------------------- */
+
+.ingredient-checker-page {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 55px 20px 70px;
+
+  background: linear-gradient(135deg, #f4efe6, #eef3e9);
+}
+
+.ingredient-checker-card {
+  width: 100%;
+  max-width: 760px;
+  padding: 38px;
+
+  border: 1px solid rgba(63, 94, 58, 0.12);
+  border-radius: var(--radius-lg);
+
+  background: var(--gradient-card);
+  box-shadow: var(--shadow);
+}
+
+.ingredient-checker-card h1 {
+  margin-bottom: 12px;
+  color: var(--fern);
+  font-size: clamp(2rem, 5vw, 2.7rem);
+}
+
+.ingredient-checker-card > p {
+  margin-bottom: 25px;
+  color: #687367;
+  line-height: 1.7;
+}
+
+.ingredient-checker-card label {
+  display: block;
+  margin: 20px 0 9px;
+  color: var(--fern);
+  font-weight: 600;
+}
+
+.ingredient-checker-card textarea {
+  min-height: 145px;
+  padding: 13px 15px;
+
+  border: 1px solid #dce4d6;
+  border-radius: 12px;
+
+  background: #fafbf8;
+  color: #344332;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.ingredient-checker-card textarea:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(120, 150, 110, 0.13);
+}
+
+.ingredient-input-hint {
+  margin-top: 7px;
+  color: #82907e;
+  font-size: 12px;
+}
+
+/* 14. INGREDIENT CHECKER CUSTOM DROPDOWNS
+--------------------------------------------------------- */
+
+.custom-filter-dropdown {
+  position: relative;
+  z-index: 10;
+
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.custom-filter-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+
+  border: 1.5px solid #cbd9c5;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ffffff, #f5f9f2);
+
+  color: #344b35;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+
+  transition: var(--transition);
+}
+
+.custom-filter-trigger:hover,
+.custom-filter-trigger.active {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 4px rgba(120, 150, 110, 0.12);
+}
+
+.custom-filter-trigger:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.custom-filter-chevron {
+  color: var(--fern);
+  font-size: 20px;
+  transition: transform 0.25s ease;
+}
+
+.custom-filter-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.custom-filter-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 100;
+
+  width: 100%;
+  padding: 7px;
+
+  border: 1px solid #dce6d6;
+  border-radius: 14px;
+
+  background: var(--white);
+  box-shadow: 0 14px 35px rgba(45, 70, 42, 0.15);
+
+  animation: modelMenuAppear 0.2s ease;
+}
+
+.custom-filter-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 13px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+  color: #455544;
+
+  font-size: 14px;
+  text-align: left;
+
+  transition: var(--transition);
+}
+
+.custom-filter-option:hover {
+  background: #f0f5ec;
+  color: var(--fern);
+}
+
+.custom-filter-option.selected {
+  background: #eaf3e8;
+  color: #31552e;
+  font-weight: 600;
+}
+
+.custom-filter-check {
+  color: #3f7139;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* 15. INGREDIENT CHECKER RESULTS
+--------------------------------------------------------- */
+
+.ingredient-results {
+  margin-top: 35px;
+}
+
+.ingredient-results h2 {
+  margin-bottom: 20px;
+  color: var(--fern);
+}
+
+.ingredient-results-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ingredient-result-card {
+  min-width: 0;
+  padding: 20px;
+
+  border: 1px solid #e0e9dc;
+  border-radius: 15px;
+
+  background: linear-gradient(145deg, #ffffff, #f7faf5);
+
+  box-shadow: 0 5px 18px rgba(45, 70, 42, 0.06);
+}
+
+.ingredient-result-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin-bottom: 12px;
+}
+
+.ingredient-result-card h3 {
+  margin: 0;
+  color: var(--fern);
+}
+
+.ingredient-result-card p {
+  color: #687367;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.ingredient-result-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #3f7139;
+  font-weight: 600;
+}
+
+.ingredient-result-card a:hover {
+  text-decoration: underline;
+}
+
+.ingredient-status {
+  padding: 5px 10px;
+  border-radius: 20px;
+
+  background: #edf2e9;
+  color: var(--fern);
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ingredient-status.suitable {
+  background: #e5f2e3;
+  color: #36713b;
+}
+
+.ingredient-status.caution {
+  background: #fff1d9;
+  color: #a66b13;
+}
+
+.ingredient-status.unknown {
+  background: #eeeeee;
+  color: #666666;
+}
+
+.ingredient-disclaimer {
+  margin-top: 25px;
+  padding: 15px;
+
+  border-radius: 12px;
+
+  background: #f5f8f1;
+  color: #687367;
+
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* 16. BADGES AND DECORATIVE EFFECTS
+--------------------------------------------------------- */
+
+.badge-soft {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 6px 13px;
+  border-radius: 30px;
+
+  background: var(--sage-soft);
+  color: var(--fern);
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.badge-pink {
+  background: var(--blush);
+  color: #875a53;
+}
+
+.glow-green {
+  box-shadow: 0 0 45px rgba(178, 199, 166, 0.25);
+}
+
+.glow-pink {
+  box-shadow: 0 0 45px rgba(233, 183, 176, 0.2);
+}
+
+/* 17. BACK TO TOP BUTTON
+--------------------------------------------------------- */
+
+.back-to-top {
+  position: fixed;
+  right: 25px;
+  bottom: 25px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 50px;
+  height: 50px;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--gradient-dark);
+  color: var(--white);
+
+  font-size: 25px;
+
+  box-shadow: 0 7px 20px rgba(47, 72, 44, 0.25);
+  transition: var(--transition);
+}
+
+.back-to-top:hover {
+  transform: translateY(-5px);
+  color: var(--white);
+  box-shadow: 0 12px 26px rgba(47, 72, 44, 0.3);
+}
+
+/* 18. ANIMATIONS
+--------------------------------------------------------- */
+
+@keyframes modelMenuAppear {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 19. SCROLLBAR
+--------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+  background: var(--pistachio);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fern);
+}
+
+/* 20. ACCESSIBILITY
+--------------------------------------------------------- */
+
+:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 3px;
+}
+
+/* 21. TABLET RESPONSIVENESS
+--------------------------------------------------------- */
+
+@media (max-width: 900px) {
+  .container {
+    width: 92%;
+  }
+
+  .ingredient-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* 22. MOBILE RESPONSIVENESS
+--------------------------------------------------------- */
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2rem;
+    letter-spacing: -0.8px;
+  }
+
+  h2 {
+    font-size: 1.55rem;
+  }
+
+  .container {
+    width: 92%;
+  }
+
+  .panel {
+    padding: 18px;
+    border-radius: 17px;
+  }
+
+  .button {
+    padding: 12px 19px;
+  }
+
+  .check-ingredient-btn {
+    padding: 14px 18px;
+  }
+
+  input[type="file"] {
+    padding: 11px;
+  }
+
+  input[type="file"]::file-selector-button {
+    margin-right: 8px;
+    padding: 10px 13px;
+  }
+
+  .ingredient-grid,
+  .ingredient-results-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .ingredient-card {
+    padding: 20px;
+  }
+
+  .ingredient-result-card {
+    padding: 16px;
+  }
+
+  .ingredient-checker-page {
+    padding: 30px 14px 45px;
+  }
+
+  .ingredient-checker-card {
+    padding: 23px 18px;
+    border-radius: 17px;
+  }
+
+  .ingredient-checker-card textarea {
+    min-height: 120px;
+  }
+
+  .model-dropdown-trigger {
+    min-height: 50px;
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+
+  .model-dropdown-option,
+  .custom-filter-option {
+    font-size: 13px;
+  }
+
+  .custom-filter-trigger {
+    font-size: 14px;
+  }
+
+  .back-to-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+    font-size: 23px;
+  }
+}
+
+/* 23. REDUCED MOTION
+--------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================================
+   RESPONSIVE SKINSENSE NAVIGATION
+========================================================= */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+
+  background: rgba(250, 248, 242, 0.96);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  border-bottom: 1px solid rgba(63, 94, 58, 0.12);
+  box-shadow: 0 4px 18px rgba(47, 72, 44, 0.05);
+}
+
+.navbar-container {
+  width: min(1150px, 92%);
+  min-height: 76px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* Brand */
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+
+  color: var(--fern);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.brand:hover {
+  color: var(--fern-dark);
+}
+
+.brand-icon {
+  color: var(--sage);
+  font-size: 27px;
+}
+
+/* Desktop links */
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navbar-links a {
+  padding: 10px 15px;
+
+  border-radius: 10px;
+
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+
+  transition: var(--transition);
+}
+
+.navbar-links a:hover,
+.navbar-links a.active {
+  background: var(--sage-light);
+  color: var(--fern);
+}
+
+/* Hamburger */
+
+.menu-toggle {
+  display: none;
+
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 12px;
+
+  background: var(--gradient-card);
+}
+
+.menu-toggle span {
+  width: 21px;
+  height: 2px;
+
+  border-radius: 5px;
+  background: var(--fern);
+
+  transition: all 0.3s ease;
+}
+
+/* Hamburger to X animation */
+
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .navbar-container {
+    position: relative;
+    min-height: 68px;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 5px;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 15px 35px rgba(47, 72, 44, 0.13);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(-10px);
+
+    transition:
+      opacity 0.25s ease,
+      transform 0.25s ease,
+      visibility 0.25s ease;
+  }
+
+  .navbar-links.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .navbar-links a {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 14px;
+  }
+}
+
+/* Small phones */
+
+@media (max-width: 380px) {
+  .navbar-container {
+    width: 90%;
+  }
+
+  .brand {
+    font-size: 19px;
+  }
+}
