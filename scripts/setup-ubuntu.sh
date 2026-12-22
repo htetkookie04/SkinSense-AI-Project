@@ -11,6 +11,10 @@
 # Optional settings: WEB_PORT (default 5000), AI_PORT (default 8000).
 # If a port is taken, the next free one is used.
 # Safe to run again (e.g. after git pull): it reinstalls and restarts.
+#
+# Shared server? It leaves other projects alone: no system upgrade, never
+# replaces an existing Node.js, never turns the firewall on, never removes
+# other nginx sites, and only manages its own PM2 apps (skinsense-*).
 
 set -euo pipefail
 
@@ -23,6 +27,14 @@ DOMAIN="${DOMAIN:-}"
 step() { printf '\n\033[1;35m==> %s\033[0m\n' "$*"; }
 warn() { printf '\033[1;33mWARNING: %s\033[0m\n' "$*"; }
 
+# Show what is on this server first, and ask before changing anything
+bash "$APP_DIR/scripts/check-server.sh" || true
+if [ -t 0 ] && [ "${YES:-}" != "1" ]; then
+  printf '\nContinue with the setup? [y/N] '
+  read -r answer
+  case "$answer" in y | Y | yes) ;; *) echo "Stopped. Nothing was changed."; exit 0 ;; esac
+fi
+
 if [ "$(id -u)" -eq 0 ]; then
   warn "Running as root. It works, but a normal user with sudo is safer."
 fi
@@ -31,12 +43,18 @@ fi
 step "1/8  System packages"
 sudo apt-get update -y
 sudo apt-get install -y git curl ca-certificates python3 python3-venv \
-  python3-pip libglib2.0-0 ufw iproute2
+  python3-pip libglib2.0-0 iproute2
 
-# Node.js 18+ (NodeSource 22.x if missing or too old)
-NODE_MAJOR=0
-command -v node >/dev/null && NODE_MAJOR="$(node -v | tr -d v | cut -d. -f1)"
-if [ "$NODE_MAJOR" -lt 18 ]; then
+# Node.js 18+. Install Node 22 only if Node is missing: an existing older
+# Node may be needed by other projects, so it is never replaced.
+if command -v node >/dev/null; then
+  if [ "$(node -v | tr -d v | cut -d. -f1)" -lt 18 ]; then
+    echo "Node.js $(node -v) is installed but SkinSense needs 18+." >&2
+    echo "Not replacing it (other apps may use it). Install a newer one with nvm," >&2
+    echo "e.g. https://github.com/nvm-sh/nvm, then run this script again." >&2
+    exit 1
+  fi
+else
   curl -fsSL https://deb.nodesource.com/setup_22.x | sudo -E bash -
   sudo apt-get install -y nodejs
 fi
@@ -52,7 +70,7 @@ step "2/8  Memory"
 MEM_MB="$(free -m | awk '/^Mem:/ {print $2}')"
 SWAP_MB="$(free -m | awk '/^Swap:/ {print $2}')"
 echo "RAM ${MEM_MB} MB, swap ${SWAP_MB} MB"
-if [ "$MEM_MB" -lt 3000 ] && [ "$SWAP_MB" -lt 1000 ]; then
+if [ "$MEM_MB" -lt 3000 ] && [ "$SWAP_MB" -lt 1000 ] && [ ! -e /swapfile ]; then
   echo "Adding a 2 GB swap file so PyTorch has enough memory..."
   sudo fallocate -l 2G /swapfile || sudo dd if=/dev/zero of=/swapfile bs=1M count=2048
   sudo chmod 600 /swapfile
@@ -92,6 +110,8 @@ cd "$APP_DIR"
 npm --prefix server ci --omit=dev
 npm --prefix client ci
 npm --prefix client run build
+# The built site is in client/dist; the build tools are no longer needed
+rm -rf "$APP_DIR/client/node_modules"
 
 # ---------------------------------------------------------------------------
 step "6/8  Configuration (server/.env)"
@@ -114,13 +134,23 @@ pm2 save
 sudo env PATH="$PATH" "$(command -v pm2)" startup systemd -u "$USER" --hp "$HOME" >/dev/null
 
 # ---------------------------------------------------------------------------
-step "8/8  Firewall"
-# Keep SSH open first, on the port this session is using
-SSH_PORT="$(echo "${SSH_CONNECTION:-}" | awk '{print $4}')"
-sudo ufw allow "${SSH_PORT:-22}/tcp"
+step "8/8  Web access (nginx, firewall)"
+if [ -n "$DOMAIN" ]; then
+  # Port 80 taken by something other than nginx (e.g. Apache): don't fight it
+  if ss -ltnpH "sport = :80" 2>/dev/null | grep -q . &&
+    ! ss -ltnpH "sport = :80" 2>/dev/null | grep -q nginx &&
+    ! sudo ss -ltnpH "sport = :80" 2>/dev/null | grep -q nginx; then
+    warn "Port 80 is used by another web server, not nginx. Skipping nginx."
+    warn "SkinSense runs on port $WEB_PORT; add a proxy for $DOMAIN in that server."
+    DOMAIN=""
+  elif grep -rqs "server_name[^;]*\b$DOMAIN\b" /etc/nginx/sites-enabled/ --exclude=skinsense; then
+    warn "Another nginx site already uses $DOMAIN. Skipping nginx."
+    DOMAIN=""
+  fi
+fi
 
 if [ -n "$DOMAIN" ]; then
-  sudo apt-get install -y nginx
+  command -v nginx >/dev/null || sudo apt-get install -y nginx
   sudo tee /etc/nginx/sites-available/skinsense >/dev/null <<EOF
 server {
     listen 80;
@@ -136,16 +166,24 @@ server {
     }
 }
 EOF
+  # Only our own site is added; other sites (including "default") stay
   sudo ln -sf /etc/nginx/sites-available/skinsense /etc/nginx/sites-enabled/skinsense
-  sudo rm -f /etc/nginx/sites-enabled/default
-  sudo nginx -t
-  sudo systemctl reload nginx
-  sudo ufw allow 'Nginx Full'
-else
-  sudo ufw allow "$WEB_PORT/tcp"
+  if ! sudo nginx -t; then
+    sudo rm -f /etc/nginx/sites-enabled/skinsense
+    warn "nginx config test failed, so the SkinSense site was removed again."
+    DOMAIN=""
+  else
+    sudo systemctl reload nginx
+  fi
 fi
-sudo ufw --force enable
-sudo ufw status
+
+# Firewall: only add rules when ufw is already on. Turning it on could block
+# ports that other projects on this server rely on.
+if sudo ufw status 2>/dev/null | grep -q "Status: active"; then
+  if [ -n "$DOMAIN" ]; then sudo ufw allow 'Nginx Full'; else sudo ufw allow "$WEB_PORT/tcp"; fi
+else
+  echo "ufw is off; not turning it on (could block other projects)."
+fi
 
 # ---------------------------------------------------------------------------
 step "Checking"
@@ -167,4 +205,4 @@ if [ -n "$DOMAIN" ]; then
 else
   echo "SkinSense is running: http://$SERVER_IP:$WEB_PORT"
 fi
-echo "If the page does not open, also allow the port in the LightNode control panel firewall (if enabled)."
+echo "If the page does not open, allow port ${DOMAIN:+80}${DOMAIN:-$WEB_PORT} in the LightNode control panel firewall (if enabled)."

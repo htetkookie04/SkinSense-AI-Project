@@ -4,6 +4,10 @@
 //
 // All ports live in server/.env: PORT for the website + API, and
 // AI_SERVICE_URL for the AI service (its port is read from that URL here).
+//
+// Shared server: the AI service uses at most AI_THREADS CPU threads (default 2)
+// and each app is restarted if it grows past its memory limit, so SkinSense
+// cannot starve other projects.
 const fs = require("fs");
 const path = require("path");
 
@@ -31,15 +35,20 @@ module.exports = {
       cwd: path.join(__dirname, "ai-service"),
       script: "main.py",
       interpreter: path.join(__dirname, "ai-service", ".venv", "bin", "python"),
+      max_memory_restart: "1500M",
       env: {
         AI_HOST: "127.0.0.1",
         AI_PORT: aiPort,
+        // PyTorch and OpenCV thread limits
+        OMP_NUM_THREADS: serverEnv.AI_THREADS || "2",
+        MKL_NUM_THREADS: serverEnv.AI_THREADS || "2",
       },
     },
     {
       name: "skinsense-web",
       cwd: path.join(__dirname, "server"),
       script: "server.js",
+      max_memory_restart: "400M",
       env: {
         NODE_ENV: "production",
       },

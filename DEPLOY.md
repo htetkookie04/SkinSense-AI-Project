@@ -12,7 +12,8 @@
    sudo apt-get update && sudo apt-get install -y git
    git clone https://github.com/htetkookie04/SkinSense-AI-Project.git skinsense
    cd skinsense
-   bash scripts/setup-ubuntu.sh
+   bash scripts/check-server.sh     # read-only: does it fit? what else runs here?
+   bash scripts/setup-ubuntu.sh     # shows the same check, then asks before changing anything
    ```
 
    With a domain whose A record points to the server, use
@@ -26,6 +27,24 @@ prints the address of the site. It takes about 5–10 minutes. Run it again afte
 
 If the site does not open, check whether the LightNode control panel has a
 firewall for the instance and allow the website port there too.
+
+### Size and effect on other projects
+
+| Resource | SkinSense uses (measured) |
+|---|---|
+| Download (`git clone`) | about 22 MB |
+| Disk after setup | about 1.5 GB (PyTorch CPU and Python libraries about 1.2 GB, models 17 MB, Node packages about 10 MB) |
+| RAM | web server about 60 MB; AI service about 0.5 GB at peak, up to about 1 GB reserved |
+| CPU | about 0.4–1.1 s per analysis, at most 2 threads (`AI_THREADS` in `server/.env`) |
+
+On a server shared with other projects, the setup script:
+
+- installs nothing system-wide except missing packages; it does not run a system upgrade;
+- never replaces an existing Node.js (it stops if Node is older than 18);
+- keeps Python libraries in its own `ai-service/.venv`;
+- picks ports that are free and only manages its own PM2 apps (`skinsense-web`, `skinsense-ai`);
+- never turns the firewall on and never removes other nginx sites;
+- restarts its own apps if they pass their memory limits (1.5 GB and 400 MB).
 
 The sections below explain the same steps by hand, for other servers.
 
@@ -122,10 +141,14 @@ cd server && npm start
 ## 5. Open the port
 
 Open only the public port (or 80/443 with nginx). Never open the AI port.
+If `sudo ufw status` says `active`:
 
 ```bash
 sudo ufw allow 5000/tcp      # or: sudo ufw allow 'Nginx Full'
 ```
+
+If ufw is inactive, do not just enable it on a shared server: first allow SSH
+and every port the other projects use, or it will cut them off.
 
 On a cloud VM (AWS, Azure, GCP, ...) also allow the port in its security group
 or firewall rules.
