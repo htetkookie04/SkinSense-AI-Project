@@ -50,7 +50,8 @@ const uploadImage = async (req, res) => {
       console.error("Ingredient recommendation error:", error.message);
     }
 
-    const imageUrl = `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`;
+    // Relative, so it works on any domain or port (and through the dev proxy)
+    const imageUrl = `/uploads/${req.file.filename}`;
 
     return res.status(200).json({
       success: true,

@@ -106,3 +106,17 @@ async def predict(
             status_code=500,
             detail=f"Prediction failed: {str(error)}"
         )
+
+
+# Run directly: python main.py
+# AI_HOST stays 127.0.0.1 so only the Express server (same machine) can reach it.
+if __name__ == "__main__":
+    import os
+
+    import uvicorn
+
+    uvicorn.run(
+        app,
+        host=os.getenv("AI_HOST", "127.0.0.1"),
+        port=int(os.getenv("AI_PORT", "8000")),
+    )
