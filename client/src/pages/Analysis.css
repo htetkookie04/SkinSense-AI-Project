@@ -1,0 +1,71 @@
+/* =========================================================
+   ANALYSIS: recommended ingredient cards coloured by status
+   (badge, summary and callout styles: styles/ingredientStatus.css)
+========================================================= */
+
+@import "../styles/ingredientStatus.css";
+
+.analysis-ingredient-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.analysis-ingredient-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+}
+
+.analysis-ingredient-card.suitable::before {
+  background: var(--suitable);
+}
+
+.analysis-ingredient-card.caution {
+  border-color: rgba(180, 93, 18, 0.35);
+  background: linear-gradient(180deg, #fff6ea 0%, #fff 70%);
+}
+
+.analysis-ingredient-card.caution::before {
+  background: var(--caution);
+}
+
+/* Number and status badge on one row */
+.analysis-ingredient-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.analysis-ingredient-top .analysis-ingredient-number {
+  margin-bottom: 0;
+}
+
+.analysis-ingredient-card .ingredient-verdict {
+  margin: -6px 0 12px;
+  font-size: 0.9rem;
+}
+
+.analysis-profile-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.analysis-profile-prompt {
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.analysis-profile-prompt a {
+  color: var(--indigo);
+  font-weight: 700;
+}

@@ -1,24 +1,19 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
 
-import App from "./App.jsx";
+// Base styles first, so App and page styles can build on them
 import "./index.css";
+import App from "./App.jsx";
+import MessageDialog from "./components/MessageDialog.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <BrowserRouter>
       <App />
 
-      {/* Display popup notifications */}
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        theme="light"
-        newestOnTop
-      />
+      {/* Site messages: a popup closed with OK */}
+      <MessageDialog />
     </BrowserRouter>
   </React.StrictMode>,
 );

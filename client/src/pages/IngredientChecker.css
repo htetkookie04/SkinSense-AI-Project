@@ -1,0 +1,41 @@
+/* =========================================================
+   INGREDIENT CHECKER: result cards coloured by status
+   (badge, summary and callout styles: styles/ingredientStatus.css)
+========================================================= */
+
+@import "../styles/ingredientStatus.css";
+
+.ingredient-result-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ingredient-result-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+}
+
+.ingredient-result-card.suitable::before {
+  background: var(--suitable);
+}
+
+.ingredient-result-card.caution {
+  border-color: rgba(180, 93, 18, 0.35);
+  background: linear-gradient(180deg, #fff6ea 0%, #fff 70%);
+}
+
+.ingredient-result-card.caution::before {
+  background: var(--caution);
+}
+
+.ingredient-result-card.unknown {
+  background: #fafafc;
+}
+
+.ingredient-result-card.unknown::before {
+  background: #c5c5d2;
+}

@@ -13,7 +13,7 @@ export default function About() {
       algorithm: "EfficientNet-B0 + Logistic Regression",
       description:
         "Uses visual features extracted from EfficientNet-B0 with a Logistic Regression classifier.",
-      metric: "Metric: To be confirmed",
+      metric: "Macro-F1: 0.7900",
       tag: "Feature Extraction",
     },
     {

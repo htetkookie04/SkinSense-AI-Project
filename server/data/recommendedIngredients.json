@@ -1,0 +1,263 @@
+{
+  "version": "2.0",
+  "description": "SkinSense curated ingredient recommendations per predicted skin concern, most important first. Text and sources come from ai-service/ingredients.json (CosIng, AAD, DermNet) and data/ingredientsList.csv. Educational only, not medical advice.",
+  "concerns": {
+    "acne_blemishes": [
+      {
+        "name": "Salicylic Acid",
+        "description": "Exfoliating ingredient (BHA) that helps unclog pores and remove dead skin cells.",
+        "benefits": "Gets into oily pores, which helps clear blackheads and prevent new blemishes.",
+        "suitableFor": ["Oily", "Combination"],
+        "whoShouldAvoid": [
+          "May cause dryness or irritation, especially on sensitive skin."
+        ],
+        "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment",
+        "cautionFor": ["Dry", "Sensitive"]
+      },
+      {
+        "name": "Benzoyl Peroxide",
+        "description": "Acne-treatment ingredient that helps reduce acne-causing bacteria and inflammation.",
+        "benefits": "Targets the bacteria behind inflamed, red blemishes.",
+        "suitableFor": ["Oily", "Combination"],
+        "whoShouldAvoid": [
+          "May cause dryness, peeling or irritation. Can bleach fabrics."
+        ],
+        "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment",
+        "cautionFor": ["Dry", "Sensitive"]
+      },
+      {
+        "name": "Azelaic Acid",
+        "description": "An ingredient used to improve acne and uneven skin tone.",
+        "benefits": "Calms blemishes and also fades the marks they leave behind.",
+        "suitableFor": ["Oily", "Combination", "Normal"],
+        "whoShouldAvoid": ["May cause temporary stinging or irritation."],
+        "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment",
+        "cautionFor": ["Sensitive"]
+      },
+      {
+        "name": "Niacinamide",
+        "description": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+        "benefits": "Supports the skin barrier while acne treatments dry the skin, and evens out redness.",
+        "suitableFor": ["Oily", "Combination", "Dry", "Normal"],
+        "whoShouldAvoid": ["Some people may experience irritation."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Retinol",
+        "description": "A retinoid used to support skin renewal and improve acne and signs of skin ageing.",
+        "benefits": "Speeds up skin renewal so pores clog less often. Best introduced slowly.",
+        "suitableFor": ["Oily", "Combination", "Normal"],
+        "whoShouldAvoid": [
+          "May cause dryness, peeling and irritation.",
+          "Avoid during pregnancy unless a healthcare professional advises otherwise."
+        ],
+        "sourceUrl": "https://dermnetnz.org/topics/topical-retinoid",
+        "cautionFor": ["Dry", "Sensitive"]
+      }
+    ],
+    "dark_spots_pigmentation": [
+      {
+        "name": "Zinc Oxide (sunscreen)",
+        "description": "A skin-protecting ingredient also used as a mineral UV filter in sunscreen products.",
+        "benefits": "Daily sun protection stops dark spots from getting darker, and helps every other brightening ingredient work.",
+        "suitableFor": ["Dry", "Normal", "Oily", "Combination", "Sensitive"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Vitamin C (Ascorbic Acid)",
+        "description": "An antioxidant used to help protect skin from oxidative stress and improve uneven pigmentation.",
+        "benefits": "Brightens dull skin and helps fade uneven pigmentation over time.",
+        "suitableFor": ["Normal", "Combination", "Oily"],
+        "whoShouldAvoid": [
+          "Some formulations may cause stinging or irritation."
+        ],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": ["Sensitive"]
+      },
+      {
+        "name": "Niacinamide",
+        "description": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+        "benefits": "Helps even out skin tone and is gentle enough for daily use.",
+        "suitableFor": ["Oily", "Combination", "Dry", "Normal"],
+        "whoShouldAvoid": ["Some people may experience irritation."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Azelaic Acid",
+        "description": "An ingredient used to improve acne and uneven skin tone.",
+        "benefits": "Fades dark marks, especially those left behind by blemishes.",
+        "suitableFor": ["Oily", "Combination", "Normal"],
+        "whoShouldAvoid": ["May cause temporary stinging or irritation."],
+        "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment",
+        "cautionFor": ["Sensitive"]
+      },
+      {
+        "name": "Tranexamic Acid",
+        "description": "A synthetic derivative of the amino acid lysine, used in skincare to address hyperpigmentation and discoloration.",
+        "benefits": "Helps reduce excess melanin production, which can fade dark spots and prevent new ones.",
+        "suitableFor": ["Pigmentation", "Post blemish marks"],
+        "whoShouldAvoid": ["Avoid if you have a related allergy."],
+        "sourceUrl": "https://renude.co/ingredients/tranexamic-acid",
+        "cautionFor": []
+      }
+    ],
+    "dry_flaky": [
+      {
+        "name": "Ceramides",
+        "description": "Skin-identical lipids that help support the skin barrier and reduce moisture loss.",
+        "benefits": "Repairs the barrier that dry, flaky skin is missing.",
+        "suitableFor": ["Dry", "Normal", "Sensitive", "Combination"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+        "cautionFor": []
+      },
+      {
+        "name": "Glycerin",
+        "description": "Humectant that attracts and helps retain water in the skin.",
+        "benefits": "Draws water into dry skin and keeps it there.",
+        "suitableFor": ["Dry", "Normal", "Oily", "Combination"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Hyaluronic Acid",
+        "description": "Humectant that helps the skin retain moisture.",
+        "benefits": "Adds lightweight hydration. Apply to damp skin and seal with a moisturizer.",
+        "suitableFor": ["Dry", "Normal", "Oily", "Combination"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Urea",
+        "description": "A moisturizing ingredient that helps soften dry and rough skin.",
+        "benefits": "Softens rough, flaky patches while it moisturizes.",
+        "suitableFor": ["Dry", "Normal"],
+        "whoShouldAvoid": ["May sting on cracked or irritated skin."],
+        "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+        "cautionFor": ["Sensitive"]
+      },
+      {
+        "name": "Petrolatum",
+        "description": "An occlusive ingredient that forms a protective layer and reduces water loss.",
+        "benefits": "Locks moisture in, especially useful at night on very dry areas.",
+        "suitableFor": ["Dry", "Normal"],
+        "whoShouldAvoid": ["May feel heavy or greasy for some users."],
+        "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+        "cautionFor": ["Oily"]
+      },
+      {
+        "name": "Panthenol",
+        "description": "A moisturizing and skin-conditioning ingredient that supports skin comfort.",
+        "benefits": "Soothes tight, uncomfortable dry skin.",
+        "suitableFor": ["Dry", "Normal", "Sensitive", "Combination"],
+        "whoShouldAvoid": ["Individual sensitivity is possible."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      }
+    ],
+    "visible_redness": [
+      {
+        "name": "Colloidal Oatmeal",
+        "description": "A skin-protecting and soothing ingredient used to relieve dry and itchy skin.",
+        "benefits": "Calms irritated, red skin and protects it.",
+        "suitableFor": ["Dry", "Sensitive", "Normal"],
+        "whoShouldAvoid": [
+          "Avoid if you have a known allergy to oats or the product ingredients."
+        ],
+        "sourceUrl": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief",
+        "cautionFor": []
+      },
+      {
+        "name": "Centella Asiatica",
+        "description": "A medicinal herb (also called Gotu Kola or Cica) used in skincare for its soothing properties.",
+        "benefits": "Has anti-inflammatory effects that help reduce redness and irritation.",
+        "suitableFor": ["Sensitive", "Dry", "Normal"],
+        "whoShouldAvoid": ["Avoid if you have a related allergy."],
+        "sourceUrl": "https://renude.co/ingredients/centella-asiatica",
+        "cautionFor": []
+      },
+      {
+        "name": "Panthenol",
+        "description": "A moisturizing and skin-conditioning ingredient that supports skin comfort.",
+        "benefits": "Soothes and supports skin that feels irritated.",
+        "suitableFor": ["Dry", "Normal", "Sensitive", "Combination"],
+        "whoShouldAvoid": ["Individual sensitivity is possible."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Allantoin",
+        "description": "A skin-conditioning ingredient commonly used to soothe and soften skin.",
+        "benefits": "A gentle soothing ingredient for reactive skin.",
+        "suitableFor": ["Dry", "Normal", "Sensitive"],
+        "whoShouldAvoid": ["Individual sensitivity is possible."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Niacinamide",
+        "description": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+        "benefits": "Strengthens the barrier so skin reacts less, and reduces the look of redness.",
+        "suitableFor": ["Oily", "Combination", "Dry", "Normal"],
+        "whoShouldAvoid": [
+          "Some people may experience irritation. Start with a low strength."
+        ],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Azelaic Acid",
+        "description": "An ingredient used to improve acne and uneven skin tone.",
+        "benefits": "Can help reduce redness and bumps on reactive skin.",
+        "suitableFor": ["Oily", "Combination", "Normal"],
+        "whoShouldAvoid": ["May cause temporary stinging or irritation."],
+        "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment",
+        "cautionFor": ["Sensitive"]
+      }
+    ],
+    "no_obvious_concern": [
+      {
+        "name": "Zinc Oxide (sunscreen)",
+        "description": "A skin-protecting ingredient also used as a mineral UV filter in sunscreen products.",
+        "benefits": "Daily sun protection is the most important step for keeping healthy skin healthy.",
+        "suitableFor": ["Dry", "Normal", "Oily", "Combination", "Sensitive"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Glycerin",
+        "description": "Humectant that attracts and helps retain water in the skin.",
+        "benefits": "Simple daily hydration that suits almost every skin type.",
+        "suitableFor": ["Dry", "Normal", "Oily", "Combination"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      },
+      {
+        "name": "Ceramides",
+        "description": "Skin-identical lipids that help support the skin barrier and reduce moisture loss.",
+        "benefits": "Keeps the skin barrier strong as part of a basic routine.",
+        "suitableFor": ["Dry", "Normal", "Sensitive", "Combination"],
+        "whoShouldAvoid": [],
+        "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers",
+        "cautionFor": []
+      },
+      {
+        "name": "Niacinamide",
+        "description": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+        "benefits": "An optional all-rounder that supports the barrier and keeps the tone even.",
+        "suitableFor": ["Oily", "Combination", "Dry", "Normal"],
+        "whoShouldAvoid": ["Some people may experience irritation."],
+        "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/",
+        "cautionFor": []
+      }
+    ]
+  }
+}

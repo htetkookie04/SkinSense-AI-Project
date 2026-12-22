@@ -1,0 +1,128 @@
+/* =========================================================
+   INGREDIENT STATUS (shared by Ingredient Checker and Analysis)
+   Suitable = green, Caution = amber, Unknown = grey
+========================================================= */
+
+:root {
+  --suitable: #2f8a63;
+  --suitable-soft: #e4f5ec;
+  --caution: #b45d12;
+  --caution-soft: #fff0dc;
+  --unknown: #6b6b80;
+  --unknown-soft: #efeff4;
+}
+
+/* ---------- Status badge ---------- */
+
+.ingredient-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ingredient-status i,
+.ingredient-summary-chip i,
+.ingredient-caution-callout i {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ingredient-status.suitable,
+.ingredient-summary-chip.suitable {
+  background: var(--suitable-soft);
+  color: var(--suitable);
+}
+
+.ingredient-status.caution,
+.ingredient-summary-chip.caution {
+  background: var(--caution-soft);
+  color: var(--caution);
+}
+
+.ingredient-status.unknown,
+.ingredient-summary-chip.unknown {
+  background: var(--unknown-soft);
+  color: var(--unknown);
+}
+
+.suitable > i {
+  background: var(--suitable);
+}
+
+.caution > i {
+  background: var(--caution);
+}
+
+.unknown > i {
+  background: var(--unknown);
+}
+
+/* ---------- Summary ---------- */
+
+.ingredient-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.ingredient-summary-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 8px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ingredient-caution-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 24px;
+  padding: 14px 18px;
+  border: 1px solid rgba(180, 93, 18, 0.25);
+  border-radius: 16px;
+  background: var(--caution-soft);
+  color: #7a3f0c;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.ingredient-caution-callout i {
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: var(--caution);
+}
+
+/* ---------- Verdict line on a card, coloured by status ---------- */
+
+.ingredient-verdict {
+  font-weight: 600;
+}
+
+.suitable .ingredient-verdict {
+  color: var(--suitable);
+}
+
+.caution .ingredient-verdict {
+  color: var(--caution);
+}
+
+.unknown .ingredient-verdict {
+  color: var(--unknown);
+}

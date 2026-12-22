@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { scrollToTop as smoothScrollToTop } from "../lib/smoothScroll";
 
 export default function BackToTop() {
   const [showButton, setShowButton] = useState(false);
@@ -20,10 +21,7 @@ export default function BackToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    smoothScrollToTop();
   };
 
   if (!showButton) return null;

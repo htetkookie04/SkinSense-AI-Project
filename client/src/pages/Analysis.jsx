@@ -1,10 +1,59 @@
 import { useState, useEffect, useRef } from "react";
-import { toast } from "react-toastify";
+import { toast } from "../lib/notify";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 import API from "../services/api";
+import "./Analysis.css";
+
+const STATUS_ICONS = { suitable: "✓", caution: "!" };
+
+// Skin profile saved by the questionnaire, if the user has taken it
+function readSkinProfile() {
+  try {
+    const profile = JSON.parse(localStorage.getItem("skinSenseProfile"));
+    if (!profile?.skinType) return null;
+    return {
+      skinType: profile.skinType,
+      isSensitive: profile.sensitivity?.toLowerCase() === "sensitive",
+    };
+  } catch {
+    return null;
+  }
+}
+
+// Suitable or use-with-care for this user's skin type and sensitivity
+function ingredientStatus(ingredient, profile) {
+  if (!profile) return { status: "suitable", label: "Recommended" };
+
+  const type = profile.skinType.toLowerCase();
+  const cautionFor = (ingredient.cautionFor || []).map((item) =>
+    item.toLowerCase(),
+  );
+
+  if (cautionFor.includes(type)) {
+    return {
+      status: "caution",
+      label: "Use with care",
+      verdict: `Use with care on ${type} skin.`,
+    };
+  }
+  if (profile.isSensitive && cautionFor.includes("sensitive")) {
+    return {
+      status: "caution",
+      label: "Use with care",
+      verdict: "Use with care on sensitive skin.",
+    };
+  }
+  return {
+    status: "suitable",
+    label: "Suitable",
+    verdict: `Suitable for your ${type}${profile.isSensitive ? ", sensitive" : ""} skin.`,
+  };
+}
 
 export default function Analysis() {
+  const [skinProfile] = useState(readSkinProfile);
   const [file, setFile] = useState(null);
   const [preview, setPreview] = useState("");
   const [imageUrl, setImageUrl] = useState("");
@@ -29,7 +78,7 @@ export default function Analysis() {
       name: "M2 - EfficientNet + Logistic Regression",
       description:
         "Uses EfficientNet feature extraction with Logistic Regression.",
-      score: "Validation performance not yet confirmed.",
+      score: "Validation Macro-F1: 79.00%",
     },
     m3: {
       name: "M3 - EfficientNet-B0",
@@ -235,7 +284,16 @@ export default function Analysis() {
   }
 
   const prediction = analysisResult?.prediction;
-  const recommendations = analysisResult?.recommendations || [];
+  const recommendations = (analysisResult?.recommendations || []).map(
+    (ingredient) => ({
+      ...ingredient,
+      ...ingredientStatus(ingredient, skinProfile),
+    }),
+  );
+  const cautionNames = recommendations
+    .filter((item) => item.status === "caution")
+    .map((item) => item.name);
+  const suitableCount = recommendations.length - cautionNames.length;
 
   const resultModel =
     models[analysisResult?.selectedModel] || models[selectedModel];
@@ -583,8 +641,7 @@ export default function Analysis() {
             <h2>Recommended Skincare Ingredients</h2>
 
             <p>
-              Ingredients matched to the predicted skin concern using our
-              ingredient dataset.
+              Key ingredients for the predicted concern, most important first.
             </p>
           </div>
 
@@ -594,6 +651,42 @@ export default function Analysis() {
             </p>
           ) : (
             <>
+              {/* Summary for the user's skin profile */}
+              {skinProfile ? (
+                <>
+                  <div className="ingredient-summary">
+                    {cautionNames.length > 0 && (
+                      <span className="ingredient-summary-chip caution">
+                        <i aria-hidden="true">!</i>
+                        {cautionNames.length} Use with care
+                      </span>
+                    )}
+                    <span className="ingredient-summary-chip suitable">
+                      <i aria-hidden="true">✓</i>
+                      {suitableCount} Suitable
+                    </span>
+                    <span className="analysis-profile-note">
+                      For your {skinProfile.skinType.toLowerCase()}
+                      {skinProfile.isSensitive ? ", sensitive" : ""} skin
+                    </span>
+                  </div>
+
+                  {cautionNames.length > 0 && (
+                    <p className="ingredient-caution-callout" role="note">
+                      <i aria-hidden="true">!</i>
+                      <span>
+                        <b>Use with care:</b> {cautionNames.join(", ")}
+                      </span>
+                    </p>
+                  )}
+                </>
+              ) : (
+                <p className="analysis-profile-prompt">
+                  Want to know which ones suit your skin type?{" "}
+                  <Link to="/questionnaire">Take the skin questionnaire →</Link>
+                </p>
+              )}
+
               <div className="analysis-ingredient-grid">
                 {recommendations
                   .slice(0, visibleCount)
@@ -602,17 +695,34 @@ export default function Analysis() {
 
                     return (
                       <article
-                        className="analysis-ingredient-card analysis-reveal"
+                        className={`analysis-ingredient-card analysis-reveal ${ingredient.status}`}
                         key={`${ingredient.name}-${index}`}
                         style={{
                           "--card-index": index,
                         }}
                       >
-                        <div className="analysis-ingredient-number">
-                          {String(index + 1).padStart(2, "0")}
+                        <div className="analysis-ingredient-top">
+                          <div className="analysis-ingredient-number">
+                            {String(index + 1).padStart(2, "0")}
+                          </div>
+
+                          <span
+                            className={`ingredient-status ${ingredient.status}`}
+                          >
+                            <i aria-hidden="true">
+                              {STATUS_ICONS[ingredient.status]}
+                            </i>
+                            {ingredient.label}
+                          </span>
                         </div>
 
                         <h3>{ingredient.name}</h3>
+
+                        {ingredient.verdict && (
+                          <p className="ingredient-verdict">
+                            {ingredient.verdict}
+                          </p>
+                        )}
 
                         {ingredient.description && (
                           <p

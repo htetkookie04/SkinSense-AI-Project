@@ -1,0 +1,123 @@
+/* =========================================================
+   MESSAGE POPUP: every site message, closed with OK
+========================================================= */
+
+.message-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(33, 33, 141, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: messageFade 0.25s ease-out;
+}
+
+.message-dialog {
+  --tone: var(--lavender);
+  --tone-soft: rgba(140, 141, 198, 0.16);
+  width: min(100%, 380px);
+  padding: 30px 28px 24px;
+  border-radius: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: #fff;
+  box-shadow: 0 30px 80px rgba(33, 33, 141, 0.28);
+  text-align: center;
+  animation: messageIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.message-success {
+  --tone: #3aa67a;
+  --tone-soft: rgba(58, 166, 122, 0.14);
+}
+
+.message-warning {
+  --tone: #e0a100;
+  --tone-soft: rgba(224, 161, 0, 0.16);
+}
+
+.message-error {
+  --tone: #d94b6a;
+  --tone-soft: rgba(217, 75, 106, 0.14);
+}
+
+.message-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--tone-soft);
+  color: var(--tone);
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.message-title {
+  margin: 0 0 8px;
+  color: var(--indigo);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.message-text {
+  margin: 0 0 24px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.message-ok {
+  width: 100%;
+  padding: 13px 20px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--indigo);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 12px 30px rgba(33, 33, 141, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.message-ok:hover {
+  box-shadow: 0 16px 36px rgba(33, 33, 141, 0.35);
+}
+
+.message-ok:active {
+  transform: scale(0.98);
+}
+
+.message-ok:focus-visible {
+  outline: 3px solid var(--blush-pink);
+  outline-offset: 3px;
+}
+
+@keyframes messageFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .message-overlay,
+  .message-dialog {
+    animation: none;
+  }
+}

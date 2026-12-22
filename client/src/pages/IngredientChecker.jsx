@@ -2,8 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faXmark } from "@fortawesome/free-solid-svg-icons";
 import API from "../services/api";
+import "./IngredientChecker.css";
 
 const STORAGE_KEY = "skinSenseIngredientChecker";
+
+// Ingredients that need care come first, then suitable, then unknown
+const STATUS_ORDER = ["Caution", "Suitable", "Unknown"];
+const STATUS_ICONS = { Suitable: "✓", Caution: "!", Unknown: "?" };
+const statusClass = (status) =>
+  STATUS_ORDER.includes(status) ? status.toLowerCase() : "unknown";
 
 function IngredientChecker() {
   const [profile] = useState(() => {
@@ -61,6 +68,22 @@ function IngredientChecker() {
   const skinTypeLabel = skinTypes.find(
     (item) => item.value === skinType,
   )?.label;
+
+  // Group the results by status (stable, so list order is kept within a group)
+  const rank = (status) => {
+    const position = STATUS_ORDER.indexOf(status);
+    return position === -1 ? STATUS_ORDER.length : position;
+  };
+  const sortedResults = [...results].sort(
+    (a, b) => rank(a.status) - rank(b.status),
+  );
+  const counts = results.reduce((total, item) => {
+    total[item.status] = (total[item.status] || 0) + 1;
+    return total;
+  }, {});
+  const cautionNames = results
+    .filter((item) => item.status === "Caution")
+    .map((item) => item.name);
 
   useEffect(() => {
     localStorage.setItem(
@@ -376,25 +399,46 @@ function IngredientChecker() {
               <p>Here is how the ingredients may suit your skin profile.</p>
             </div>
 
+            {/* Summary: counts per status, and which ingredients need care */}
+            <div className="ingredient-summary">
+              {STATUS_ORDER.map((status) => (
+                <span
+                  key={status}
+                  className={`ingredient-summary-chip ${statusClass(status)}`}
+                >
+                  <i aria-hidden="true">{STATUS_ICONS[status]}</i>
+                  {counts[status] || 0} {status}
+                </span>
+              ))}
+            </div>
+
+            {cautionNames.length > 0 && (
+              <p className="ingredient-caution-callout" role="note">
+                <i aria-hidden="true">!</i>
+                <span>
+                  <b>Use with care:</b> {cautionNames.join(", ")}
+                </span>
+              </p>
+            )}
+
             <div className="ingredient-results-list">
-              {results.map((item, index) => (
+              {sortedResults.map((item, index) => (
                 <article
-                  className="ingredient-result-card"
+                  className={`ingredient-result-card ${statusClass(item.status)}`}
                   key={`${item.name}-${index}`}
                 >
                   <div className="ingredient-result-heading">
                     <h3>{item.name}</h3>
 
                     <span
-                      className={`ingredient-status ${item.status
-                        ?.toLowerCase()
-                        .replace(/\s+/g, "-")}`}
+                      className={`ingredient-status ${statusClass(item.status)}`}
                     >
+                      <i aria-hidden="true">{STATUS_ICONS[item.status]}</i>
                       {item.status}
                     </span>
                   </div>
 
-                  <p>{item.message}</p>
+                  <p className="ingredient-verdict">{item.message}</p>
 
                   {item.description && <p>{item.description}</p>}
 

@@ -1,0 +1,368 @@
+{
+  "version": "1.0",
+  "description": "SkinSense ingredient profiles for the Ingredient Checker. goodFor/cautionFor use the checker's skin types (Dry, Normal, Oily, Combination), plus Sensitive, or All. Checked before data/ingredientsList.csv. Educational only, not medical advice.",
+  "ingredients": [
+    {
+      "name": "Water",
+      "aliases": ["Aqua", "Eau", "Purified Water", "Deionized Water"],
+      "description": "The base (solvent) of most skincare products. It dissolves the other ingredients.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Glycerin",
+      "aliases": ["Glycerol", "Glycerine"],
+      "description": "Humectant that attracts and helps retain water in the skin.",
+      "goodFor": ["Dry", "Normal", "Oily", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Butylene Glycol",
+      "aliases": ["1,3-Butylene Glycol", "1,3-Butanediol"],
+      "description": "A humectant and solvent that adds light hydration and helps other ingredients spread.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Propanediol",
+      "aliases": ["1,3-Propanediol"],
+      "description": "A humectant and solvent, often plant-derived, that adds light hydration.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Pentylene Glycol",
+      "aliases": [],
+      "description": "A humectant and solvent that also helps preserve the product.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Propylene Glycol",
+      "aliases": [],
+      "description": "A humectant and solvent that helps the skin hold water.",
+      "goodFor": ["Dry", "Normal", "Oily", "Combination"],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "Can irritate some people with sensitive skin.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Hyaluronic Acid",
+      "aliases": ["Sodium Hyaluronate", "Hydrolyzed Hyaluronic Acid", "HA"],
+      "description": "Humectant that helps the skin retain moisture.",
+      "goodFor": ["Dry", "Normal", "Oily", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Ceramides",
+      "aliases": [
+        "Ceramide",
+        "Ceramide NP",
+        "Ceramide AP",
+        "Ceramide EOP",
+        "Ceramide NS",
+        "Ceramide 3"
+      ],
+      "description": "Skin-identical lipids that help support the skin barrier and reduce moisture loss.",
+      "goodFor": ["Dry", "Normal", "Sensitive", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers"
+    },
+    {
+      "name": "Niacinamide",
+      "aliases": ["Nicotinamide", "Vitamin B3"],
+      "description": "A form of vitamin B3 used to support the skin barrier and improve uneven skin appearance.",
+      "goodFor": ["Oily", "Combination", "Dry", "Normal"],
+      "cautionFor": [],
+      "cautionNote": "Some people may experience irritation.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Panthenol",
+      "aliases": [
+        "D-Panthenol",
+        "Dexpanthenol",
+        "Provitamin B5",
+        "Pro-Vitamin B5"
+      ],
+      "description": "A moisturizing and skin-conditioning ingredient that supports skin comfort.",
+      "goodFor": ["Dry", "Normal", "Sensitive", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "Individual sensitivity is possible.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Allantoin",
+      "aliases": [],
+      "description": "A skin-conditioning ingredient commonly used to soothe and soften skin.",
+      "goodFor": ["Dry", "Normal", "Sensitive", "Oily", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "Individual sensitivity is possible.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Centella Asiatica",
+      "aliases": [
+        "Cica",
+        "Gotu Kola",
+        "Madecassoside",
+        "Asiaticoside",
+        "Madecassic Acid",
+        "Asiatic Acid"
+      ],
+      "description": "A medicinal herb used in skincare for its soothing properties. It helps reduce redness and irritation.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "Avoid if you have a related allergy.",
+      "sourceUrl": "https://renude.co/ingredients/centella-asiatica"
+    },
+    {
+      "name": "Colloidal Oatmeal",
+      "aliases": [
+        "Avena Sativa Kernel Flour",
+        "Oat Kernel Flour",
+        "Avena Sativa"
+      ],
+      "description": "A skin-protecting and soothing ingredient used to relieve dry and itchy skin.",
+      "goodFor": ["Dry", "Sensitive", "Normal"],
+      "cautionFor": [],
+      "cautionNote": "Avoid if you have a known allergy to oats.",
+      "sourceUrl": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief"
+    },
+    {
+      "name": "Squalane",
+      "aliases": [],
+      "description": "A lightweight emollient that softens skin and reduces moisture loss without feeling greasy.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Dimethicone",
+      "aliases": [],
+      "description": "A skin-conditioning and protective ingredient that helps reduce moisture loss.",
+      "goodFor": ["Dry", "Normal", "Oily", "Combination"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Petrolatum",
+      "aliases": [
+        "Petroleum Jelly",
+        "White Petrolatum",
+        "Paraffinum Liquidum",
+        "Mineral Oil"
+      ],
+      "description": "An occlusive ingredient that forms a protective layer and reduces water loss.",
+      "goodFor": ["Dry", "Normal"],
+      "cautionFor": ["Oily"],
+      "cautionNote": "May feel heavy or greasy, especially on oily skin.",
+      "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers"
+    },
+    {
+      "name": "Shea Butter",
+      "aliases": [
+        "Butyrospermum Parkii Butter",
+        "Butyrospermum Parkii",
+        "Vitellaria Paradoxa Butter"
+      ],
+      "description": "A rich plant butter that softens and moisturizes dry skin.",
+      "goodFor": ["Dry", "Normal"],
+      "cautionFor": ["Oily"],
+      "cautionNote": "Can feel heavy on oily skin.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Urea",
+      "aliases": ["Carbamide"],
+      "description": "A moisturizing ingredient that helps soften dry and rough skin.",
+      "goodFor": ["Dry", "Normal"],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "May sting on cracked or irritated skin.",
+      "sourceUrl": "https://dermnetnz.org/topics/emollients-and-moisturisers"
+    },
+    {
+      "name": "Salicylic Acid",
+      "aliases": ["BHA", "Beta Hydroxy Acid"],
+      "description": "Exfoliating ingredient that helps unclog pores and remove dead skin cells.",
+      "goodFor": ["Oily", "Combination"],
+      "cautionFor": ["Dry", "Sensitive"],
+      "cautionNote": "May cause dryness or irritation, especially on sensitive skin.",
+      "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+    },
+    {
+      "name": "Benzoyl Peroxide",
+      "aliases": [],
+      "description": "Acne-treatment ingredient that helps reduce acne-causing bacteria and inflammation.",
+      "goodFor": ["Oily", "Combination"],
+      "cautionFor": ["Dry", "Sensitive"],
+      "cautionNote": "May cause dryness, peeling or irritation.",
+      "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+    },
+    {
+      "name": "Azelaic Acid",
+      "aliases": [],
+      "description": "An ingredient used to improve acne and uneven skin tone.",
+      "goodFor": ["Oily", "Combination", "Normal"],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "May cause temporary stinging or irritation.",
+      "sourceUrl": "https://www.aad.org/public/diseases/acne/derm-treat/treatment"
+    },
+    {
+      "name": "Retinol",
+      "aliases": ["Vitamin A"],
+      "description": "A retinoid used to support skin renewal and improve acne and signs of skin ageing.",
+      "goodFor": ["Oily", "Combination", "Normal"],
+      "cautionFor": ["Dry", "Sensitive"],
+      "cautionNote": "May cause dryness, peeling and irritation. Avoid during pregnancy unless a healthcare professional advises otherwise.",
+      "sourceUrl": "https://dermnetnz.org/topics/topical-retinoid"
+    },
+    {
+      "name": "Ascorbic Acid",
+      "aliases": ["Vitamin C", "L-Ascorbic Acid"],
+      "description": "An antioxidant used to help protect skin from oxidative stress and improve uneven pigmentation.",
+      "goodFor": ["Normal", "Combination", "Oily"],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "Some formulations may cause stinging or irritation.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Glycolic Acid",
+      "aliases": ["AHA", "Alpha Hydroxy Acid"],
+      "description": "An exfoliating acid that helps remove dead skin cells and improve skin texture.",
+      "goodFor": ["Oily", "Combination", "Normal"],
+      "cautionFor": ["Dry", "Sensitive"],
+      "cautionNote": "May cause irritation and increase sensitivity to sunlight.",
+      "sourceUrl": "https://www.aad.org/public/everyday-care/skin-care-basics/dry/dry-skin-relief"
+    },
+    {
+      "name": "Lactic Acid",
+      "aliases": [],
+      "description": "An exfoliating acid that helps improve skin texture and can also provide moisture-related benefits.",
+      "goodFor": ["Dry", "Normal", "Combination"],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "May cause irritation, especially on sensitive skin.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Tranexamic Acid",
+      "aliases": [],
+      "description": "A derivative of the amino acid lysine, used in skincare to reduce dark spots and uneven tone.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "Avoid if you have a related allergy.",
+      "sourceUrl": "https://renude.co/ingredients/tranexamic-acid"
+    },
+    {
+      "name": "Zinc Oxide",
+      "aliases": ["CI 77947"],
+      "description": "A skin-protecting ingredient also used as a mineral UV filter in sunscreen products.",
+      "goodFor": ["Dry", "Normal", "Oily", "Combination", "Sensitive"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Titanium Dioxide",
+      "aliases": ["CI 77891"],
+      "description": "A mineral UV filter and white pigment used in sunscreens and makeup.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Tocopherol",
+      "aliases": ["Vitamin E", "Tocopheryl Acetate"],
+      "description": "An antioxidant that helps protect the skin and the product from oxidation.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Phenoxyethanol",
+      "aliases": [],
+      "description": "A common preservative that keeps the product free from bacteria and mould.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "Rarely irritating at the low levels used in cosmetics.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Ethylhexylglycerin",
+      "aliases": [],
+      "description": "A skin-conditioning ingredient that supports the product's preservative.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Disodium EDTA",
+      "aliases": ["Tetrasodium EDTA", "EDTA"],
+      "description": "A chelating agent that keeps the formula stable.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Carbomer",
+      "aliases": [],
+      "description": "A thickener that gives gels and creams their texture.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Xanthan Gum",
+      "aliases": [],
+      "description": "A natural thickener that stabilizes the formula.",
+      "goodFor": ["All"],
+      "cautionFor": [],
+      "cautionNote": "",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    },
+    {
+      "name": "Fragrance",
+      "aliases": ["Parfum", "Perfume", "Aroma"],
+      "description": "Adds scent to the product. A mix of many substances, usually not listed one by one.",
+      "goodFor": [],
+      "cautionFor": ["Sensitive"],
+      "cautionNote": "A common cause of skin allergy and irritation. Sensitive skin may do better with fragrance-free products.",
+      "sourceUrl": "https://dermnetnz.org/topics/fragrance-allergy"
+    },
+    {
+      "name": "Alcohol Denat.",
+      "aliases": [
+        "Alcohol Denat",
+        "Denatured Alcohol",
+        "SD Alcohol",
+        "Ethanol",
+        "Alcohol"
+      ],
+      "description": "A solvent that makes products feel light and dry quickly.",
+      "goodFor": ["Oily"],
+      "cautionFor": ["Dry", "Sensitive"],
+      "cautionNote": "Can be drying and irritating, especially high in the list.",
+      "sourceUrl": "https://ec.europa.eu/growth/tools-databases/cosing/"
+    }
+  ]
+}
