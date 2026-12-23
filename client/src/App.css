@@ -483,3 +483,76 @@ html.lenis body {
 .split-line {
   will-change: transform, opacity, filter;
 }
+
+/* ---------- Clear disabled state for every button ----------
+   Enabled buttons keep their lavender look. Disabled ones turn flat grey,
+   lose shadow and hover lift, so "can click" vs "can't click" is obvious. */
+
+:root {
+  --disabled-bg: #e9e9ef;
+  --disabled-border: #d6d6e0;
+  --disabled-text: #9b9bad;
+}
+
+.button:disabled,
+.check-ingredient-btn:disabled,
+.analysis-submit-button:disabled,
+.questionnaire-submit:disabled,
+.questionnaire-reset:disabled,
+.questionnaire-retake:disabled,
+.analysis-load-more:disabled,
+.message-ok:disabled {
+  opacity: 1;
+  background: var(--disabled-bg);
+  border-color: var(--disabled-border);
+  color: var(--disabled-text);
+  box-shadow: none;
+  transform: none;
+  cursor: not-allowed;
+  filter: none;
+}
+
+.button:disabled:hover,
+.check-ingredient-btn:disabled:hover,
+.analysis-submit-button:disabled:hover {
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  box-shadow: none;
+  transform: none;
+}
+
+.analysis-remove-image:disabled,
+.ingredient-clear-icon:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.model-dropdown-trigger:disabled,
+.custom-filter-trigger:disabled,
+select:disabled,
+input:disabled,
+textarea:disabled {
+  opacity: 1;
+  background: var(--disabled-bg);
+  border-color: var(--disabled-border);
+  color: var(--disabled-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Enabled buttons: pointer cursor + a visible keyboard focus ring */
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--fern);
+  outline-offset: 3px;
+}
+
+/* Spinner stays visible on the grey disabled (loading) button */
+.analysis-submit-button:disabled .analysis-spinner {
+  border-color: rgba(33, 33, 141, 0.2);
+  border-top-color: var(--fern);
+}
