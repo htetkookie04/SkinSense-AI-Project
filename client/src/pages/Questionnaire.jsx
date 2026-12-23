@@ -21,7 +21,7 @@ const questions = [
       ["Mostly balanced", "Normal"],
       ["Shiny across most of my face", "Oily"],
       [
-        "Shiny around my forehead, nose or chin, but dry elsewhere",
+        "Shiny around your forehead, nose or chin, but dry elsewhere",
         "Combination",
       ],
     ],
@@ -73,7 +73,30 @@ export default function Questionnaire() {
     }
   });
 
-  const [answers, setAnswers] = useState(savedData?.answers || {});
+  const [answers, setAnswers] = useState(() => {
+    const savedAnswers = savedData?.answers || {};
+
+    // Convert older saved answers (stored as values)
+    // into the new format (stored as option labels).
+    const convertedAnswers = {};
+
+    Object.entries(savedAnswers).forEach(([index, answer]) => {
+      const question = questions[Number(index)];
+
+      if (!question) return;
+
+      const matchingOption = question.options.find(
+        ([label, value]) => label === answer || value === answer,
+      );
+
+      if (matchingOption) {
+        convertedAnswers[index] = matchingOption[0];
+      }
+    });
+
+    return convertedAnswers;
+  });
+
   const [result, setResult] = useState(savedData?.result || null);
 
   // Automatically save answers and results
@@ -93,22 +116,34 @@ export default function Questionnaire() {
     }
   }, [answers, result]);
 
-  const selectAnswer = (index, value) => {
+  // Select one answer for each question
+  const selectAnswer = (index, label) => {
     setAnswers((previous) => ({
       ...previous,
-      [index]: value,
+      [index]: label,
     }));
 
     setResult(null);
   };
 
+  // Calculate skin profile
   const calculateResult = () => {
-    const skinVotes = Object.entries(answers)
-      .filter(([index]) => Number(index) < 4)
+    const selectedAnswers = Object.entries(answers).map(([index, label]) => {
+      const question = questions[Number(index)];
+
+      const selectedOption = question?.options.find(
+        ([optionLabel]) => optionLabel === label,
+      );
+
+      return [Number(index), selectedOption?.[1]];
+    });
+
+    const skinVotes = selectedAnswers
+      .filter(([index]) => index < 4)
       .map(([, value]) => value);
 
-    const sensitivityVotes = Object.entries(answers)
-      .filter(([index]) => Number(index) >= 4)
+    const sensitivityVotes = selectedAnswers
+      .filter(([index]) => index >= 4)
       .map(([, value]) => value);
 
     if (skinVotes.length !== 4 || sensitivityVotes.length !== 2) {
@@ -159,6 +194,7 @@ export default function Questionnaire() {
     toast.success("Your skin profile has been saved!");
   };
 
+  // Finish selecting a skin type when there is a tie
   const finishTie = (skinType) => {
     setResult({
       skinType,
@@ -168,6 +204,7 @@ export default function Questionnaire() {
     toast.success("Your skin profile has been saved!");
   };
 
+  // Reset questionnaire
   const resetQuestionnaire = () => {
     setAnswers({});
     setResult(null);
@@ -254,7 +291,9 @@ export default function Questionnaire() {
 
                 <div className="questionnaire-options">
                   {item.options.map(([label, value]) => {
-                    const selected = answers[index] === value;
+                    // Compare labels instead of values
+                    // to prevent multiple selections with the same value.
+                    const selected = answers[index] === label;
 
                     return (
                       <label
@@ -266,9 +305,9 @@ export default function Questionnaire() {
                         <input
                           type="radio"
                           name={`question-${index}`}
-                          value={value}
+                          value={label}
                           checked={selected}
-                          onChange={() => selectAnswer(index, value)}
+                          onChange={() => selectAnswer(index, label)}
                         />
 
                         <span className="questionnaire-radio" />
