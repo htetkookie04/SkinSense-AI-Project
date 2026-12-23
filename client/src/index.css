@@ -1761,9 +1761,14 @@ input[type="file"]::file-selector-button:hover {
   box-shadow: 0 12px 26px rgba(33, 33, 141, 0.25);
 }
 
-.analysis-submit-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+/* Default Analyze My Skin button — lavender gradient */
+.analysis-page .analysis-submit-button:disabled {
+  background: var(--gradient-green) !important;
+  color: var(--white) !important;
+  opacity: 1 !important;
+  border: 1px solid transparent;
+  box-shadow: 0 8px 20px rgba(33, 33, 141, 0.17);
+  -webkit-text-fill-color: var(--white);
 }
 
 .analysis-upload-note {
@@ -2501,16 +2506,15 @@ input[type="file"]::file-selector-button:hover {
   padding: 13px 25px;
   border: 0;
   border-radius: 30px;
-  background: var(--gradient-green);
-  color: var(--white);
+
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 7px 18px rgba(33, 33, 141, 0.15);
-  transition:
-    transform 0.25s,
-    box-shadow 0.25s;
+  background: var(--fern-dark);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(33, 33, 141, 0.3);
 }
 
 .questionnaire-submit:hover,
@@ -3509,4 +3513,61 @@ input[type="file"]::file-selector-button:hover {
   .about-disclaimer {
     padding: 18px;
   }
+}
+
+/* =========================================================
+   15. BUTTON STATES — CSS ONLY
+   These states use :has() so no JSX changes are required.
+========================================================= */
+
+/* AI Skin Analysis: highlight after an image is uploaded */
+.analysis-page:has(.analysis-preview-wrapper) .analysis-submit-button {
+  background: var(--gradient-dark);
+  border-color: var(--fern);
+  color: var(--white);
+  box-shadow: 0 7px 18px rgba(33, 33, 141, 0.25);
+}
+
+.analysis-page:has(.analysis-preview-wrapper)
+  .analysis-submit-button:hover:not(:disabled) {
+  background: var(--fern-dark);
+  color: var(--white);
+  box-shadow: 0 12px 24px rgba(33, 33, 141, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Questionnaire: highlight after at least one option is selected */
+.questionnaire-page:has(.questionnaire-option.selected) .questionnaire-submit {
+  background: var(--gradient-dark);
+  border-color: var(--fern);
+  color: var(--white);
+  box-shadow: 0 7px 18px rgba(33, 33, 141, 0.25);
+}
+
+.questionnaire-page:has(.questionnaire-option.selected)
+  .questionnaire-submit:hover:not(:disabled) {
+  background: var(--fern-dark);
+  color: var(--white);
+  box-shadow: 0 12px 24px rgba(33, 33, 141, 0.3);
+  transform: translateY(-3px);
+}
+
+/* Ingredient Checker: highlight when the textarea is not empty */
+.ingredient-checker-page:has(
+    .ingredient-textarea-wrapper textarea:not(:placeholder-shown)
+  )
+  .check-ingredient-btn {
+  background: var(--gradient-dark);
+  color: var(--white);
+  box-shadow: 0 7px 18px rgba(33, 33, 141, 0.25);
+}
+
+.ingredient-checker-page:has(
+    .ingredient-textarea-wrapper textarea:not(:placeholder-shown)
+  )
+  .check-ingredient-btn:hover:not(:disabled) {
+  background: var(--fern-dark);
+  color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(33, 33, 141, 0.3);
 }
